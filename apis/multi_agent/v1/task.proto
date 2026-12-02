@@ -1404,9 +1404,9 @@ message Message {
   // warning from a third-party harness.
   message Notice {
     Severity severity = 1;
-    string title = 2;
+    string title = 2 [ (sensitive) = true ];
     // Plain text with more detail; empty when the notice has none.
-    string description = 3;
+    string description = 3 [ (sensitive) = true ];
 
     enum Severity {
       SEVERITY_UNSPECIFIED = 0;

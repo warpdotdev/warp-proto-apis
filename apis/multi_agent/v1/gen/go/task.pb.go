@@ -41825,7 +41825,7 @@ const file_task_proto_rawDesc = "" +
 	"\x10CommentedDiffset\x129\n" +
 	"\acurrent\x18\x01 \x01(\v2\x1f.warp.multi_agent.v1.CurrentRefR\acurrent\x120\n" +
 	"\x04base\x18\x02 \x01(\v2\x1c.warp.multi_agent.v1.BaseRefR\x04baseB\x10\n" +
-	"\x0ecomment_target\"\xbf\xde\x01\n" +
+	"\x0ecomment_target\"\xcb\xde\x01\n" +
 	"\aMessage\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\atask_id\x18\v \x01(\tR\x06taskId\x12\x1d\n" +
@@ -42407,11 +42407,11 @@ const file_task_proto_rawDesc = "" +
 	"\asuccess\x18\x03 \x01(\bR\asuccessB\x06\n" +
 	"\x04type\x1a!\n" +
 	"\vDebugOutput\x12\x12\n" +
-	"\x04text\x18\x01 \x01(\tR\x04text\x1a\xed\x01\n" +
+	"\x04text\x18\x01 \x01(\tR\x04text\x1a\xf9\x01\n" +
 	"\x06Notice\x12H\n" +
-	"\bseverity\x18\x01 \x01(\x0e2,.warp.multi_agent.v1.Message.Notice.SeverityR\bseverity\x12\x14\n" +
-	"\x05title\x18\x02 \x01(\tR\x05title\x12 \n" +
-	"\vdescription\x18\x03 \x01(\tR\vdescription\"a\n" +
+	"\bseverity\x18\x01 \x01(\x0e2,.warp.multi_agent.v1.Message.Notice.SeverityR\bseverity\x12\x1a\n" +
+	"\x05title\x18\x02 \x01(\tB\x04\x80\xb5\x18\x01R\x05title\x12&\n" +
+	"\vdescription\x18\x03 \x01(\tB\x04\x80\xb5\x18\x01R\vdescription\"a\n" +
 	"\bSeverity\x12\x18\n" +
 	"\x14SEVERITY_UNSPECIFIED\x10\x00\x12\x11\n" +
 	"\rSEVERITY_INFO\x10\x01\x12\x14\n" +
