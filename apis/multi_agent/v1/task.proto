@@ -361,6 +361,7 @@ message Message {
     PassiveSuggestionResult passive_suggestion_result = 27;
     OrchestrationConfigSnapshot orchestration_config_snapshot = 28;
     RequestMetadata request_metadata = 30;
+    Notice notice = 31;
   }
 
   // Server-authored; clients must round-trip this message untouched.
@@ -1398,6 +1399,22 @@ message Message {
   // These messages are emitted by the server for debugging purposes
   // and should only be displayed on WarpDev client builds.
   message DebugOutput { string text = 1; }
+
+  // A notice the agent raised about the session, apart from its reply, such as a configuration
+  // warning from a third-party harness.
+  message Notice {
+    Severity severity = 1;
+    string title = 2 [ (sensitive) = true ];
+    // Plain text with more detail; empty when the notice has none.
+    string description = 3 [ (sensitive) = true ];
+
+    enum Severity {
+      SEVERITY_UNSPECIFIED = 0;
+      SEVERITY_INFO = 1;
+      SEVERITY_WARNING = 2;
+      SEVERITY_ERROR = 3;
+    }
+  }
 
   // Message for artifact-related events.
   message ArtifactEvent {
