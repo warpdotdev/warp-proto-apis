@@ -120,8 +120,13 @@ message InferenceUsage {
   // The total number of tokens incurred of each type
   TokenCount token_count = 1;
 
-  // The cost in US cents of each type of inference token incurred
-  TokenCost token_cost = 2;
+  oneof cost {
+    // The cost in US cents of each type of inference token incurred
+    TokenCost token_cost = 2;
+
+    // Provider list-price estimates in US cents, not charges billed by Warp.
+    TokenCost estimated_token_cost = 9;
+  }
 
   // The number of web searches performed
   uint32 web_search_count = 3;
@@ -140,9 +145,6 @@ message InferenceUsage {
 
   // The cumulative cost of requested web-fetch pages in credits.
   float web_fetch_cost_in_credits = 8;
-
-  // Provider list-price estimates in US cents, not charges billed by Warp.
-  TokenCost estimated_token_cost = 9;
 }
 
 message TokenCost {

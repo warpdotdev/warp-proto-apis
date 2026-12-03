@@ -1388,14 +1388,13 @@ func (b0 ChargedUsage_builder) Build() *ChargedUsage {
 type InferenceUsage struct {
 	state                             protoimpl.MessageState `protogen:"opaque.v1"`
 	xxx_hidden_TokenCount             *TokenCount            `protobuf:"bytes,1,opt,name=token_count,json=tokenCount"`
-	xxx_hidden_TokenCost              *TokenCost             `protobuf:"bytes,2,opt,name=token_cost,json=tokenCost"`
+	xxx_hidden_Cost                   isInferenceUsage_Cost  `protobuf_oneof:"cost"`
 	xxx_hidden_WebSearchCount         uint32                 `protobuf:"varint,3,opt,name=web_search_count,json=webSearchCount"`
 	xxx_hidden_WebSearchCostInCents   float32                `protobuf:"fixed32,4,opt,name=web_search_cost_in_cents,json=webSearchCostInCents"`
 	xxx_hidden_WebSearchCostInCredits float32                `protobuf:"fixed32,5,opt,name=web_search_cost_in_credits,json=webSearchCostInCredits"`
 	xxx_hidden_WebFetchPageCount      uint32                 `protobuf:"varint,6,opt,name=web_fetch_page_count,json=webFetchPageCount"`
 	xxx_hidden_WebFetchCostInCents    float32                `protobuf:"fixed32,7,opt,name=web_fetch_cost_in_cents,json=webFetchCostInCents"`
 	xxx_hidden_WebFetchCostInCredits  float32                `protobuf:"fixed32,8,opt,name=web_fetch_cost_in_credits,json=webFetchCostInCredits"`
-	xxx_hidden_EstimatedTokenCost     *TokenCost             `protobuf:"bytes,9,opt,name=estimated_token_cost,json=estimatedTokenCost"`
 	XXX_raceDetectHookData            protoimpl.RaceDetectHookData
 	XXX_presence                      [1]uint32
 	unknownFields                     protoimpl.UnknownFields
@@ -1436,7 +1435,18 @@ func (x *InferenceUsage) GetTokenCount() *TokenCount {
 
 func (x *InferenceUsage) GetTokenCost() *TokenCost {
 	if x != nil {
-		return x.xxx_hidden_TokenCost
+		if x, ok := x.xxx_hidden_Cost.(*inferenceUsage_TokenCost); ok {
+			return x.TokenCost
+		}
+	}
+	return nil
+}
+
+func (x *InferenceUsage) GetEstimatedTokenCost() *TokenCost {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Cost.(*inferenceUsage_EstimatedTokenCost); ok {
+			return x.EstimatedTokenCost
+		}
 	}
 	return nil
 }
@@ -1483,53 +1493,54 @@ func (x *InferenceUsage) GetWebFetchCostInCredits() float32 {
 	return 0
 }
 
-func (x *InferenceUsage) GetEstimatedTokenCost() *TokenCost {
-	if x != nil {
-		return x.xxx_hidden_EstimatedTokenCost
-	}
-	return nil
-}
-
 func (x *InferenceUsage) SetTokenCount(v *TokenCount) {
 	x.xxx_hidden_TokenCount = v
 }
 
 func (x *InferenceUsage) SetTokenCost(v *TokenCost) {
-	x.xxx_hidden_TokenCost = v
+	if v == nil {
+		x.xxx_hidden_Cost = nil
+		return
+	}
+	x.xxx_hidden_Cost = &inferenceUsage_TokenCost{v}
+}
+
+func (x *InferenceUsage) SetEstimatedTokenCost(v *TokenCost) {
+	if v == nil {
+		x.xxx_hidden_Cost = nil
+		return
+	}
+	x.xxx_hidden_Cost = &inferenceUsage_EstimatedTokenCost{v}
 }
 
 func (x *InferenceUsage) SetWebSearchCount(v uint32) {
 	x.xxx_hidden_WebSearchCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 9)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 8)
 }
 
 func (x *InferenceUsage) SetWebSearchCostInCents(v float32) {
 	x.xxx_hidden_WebSearchCostInCents = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 9)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 8)
 }
 
 func (x *InferenceUsage) SetWebSearchCostInCredits(v float32) {
 	x.xxx_hidden_WebSearchCostInCredits = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 9)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 8)
 }
 
 func (x *InferenceUsage) SetWebFetchPageCount(v uint32) {
 	x.xxx_hidden_WebFetchPageCount = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 9)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 5, 8)
 }
 
 func (x *InferenceUsage) SetWebFetchCostInCents(v float32) {
 	x.xxx_hidden_WebFetchCostInCents = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 9)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 6, 8)
 }
 
 func (x *InferenceUsage) SetWebFetchCostInCredits(v float32) {
 	x.xxx_hidden_WebFetchCostInCredits = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 7, 9)
-}
-
-func (x *InferenceUsage) SetEstimatedTokenCost(v *TokenCost) {
-	x.xxx_hidden_EstimatedTokenCost = v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 7, 8)
 }
 
 func (x *InferenceUsage) HasTokenCount() bool {
@@ -1539,11 +1550,27 @@ func (x *InferenceUsage) HasTokenCount() bool {
 	return x.xxx_hidden_TokenCount != nil
 }
 
+func (x *InferenceUsage) HasCost() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_Cost != nil
+}
+
 func (x *InferenceUsage) HasTokenCost() bool {
 	if x == nil {
 		return false
 	}
-	return x.xxx_hidden_TokenCost != nil
+	_, ok := x.xxx_hidden_Cost.(*inferenceUsage_TokenCost)
+	return ok
+}
+
+func (x *InferenceUsage) HasEstimatedTokenCost() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Cost.(*inferenceUsage_EstimatedTokenCost)
+	return ok
 }
 
 func (x *InferenceUsage) HasWebSearchCount() bool {
@@ -1588,19 +1615,24 @@ func (x *InferenceUsage) HasWebFetchCostInCredits() bool {
 	return protoimpl.X.Present(&(x.XXX_presence[0]), 7)
 }
 
-func (x *InferenceUsage) HasEstimatedTokenCost() bool {
-	if x == nil {
-		return false
-	}
-	return x.xxx_hidden_EstimatedTokenCost != nil
-}
-
 func (x *InferenceUsage) ClearTokenCount() {
 	x.xxx_hidden_TokenCount = nil
 }
 
+func (x *InferenceUsage) ClearCost() {
+	x.xxx_hidden_Cost = nil
+}
+
 func (x *InferenceUsage) ClearTokenCost() {
-	x.xxx_hidden_TokenCost = nil
+	if _, ok := x.xxx_hidden_Cost.(*inferenceUsage_TokenCost); ok {
+		x.xxx_hidden_Cost = nil
+	}
+}
+
+func (x *InferenceUsage) ClearEstimatedTokenCost() {
+	if _, ok := x.xxx_hidden_Cost.(*inferenceUsage_EstimatedTokenCost); ok {
+		x.xxx_hidden_Cost = nil
+	}
 }
 
 func (x *InferenceUsage) ClearWebSearchCount() {
@@ -1633,8 +1665,22 @@ func (x *InferenceUsage) ClearWebFetchCostInCredits() {
 	x.xxx_hidden_WebFetchCostInCredits = 0
 }
 
-func (x *InferenceUsage) ClearEstimatedTokenCost() {
-	x.xxx_hidden_EstimatedTokenCost = nil
+const InferenceUsage_Cost_not_set_case case_InferenceUsage_Cost = 0
+const InferenceUsage_TokenCost_case case_InferenceUsage_Cost = 2
+const InferenceUsage_EstimatedTokenCost_case case_InferenceUsage_Cost = 9
+
+func (x *InferenceUsage) WhichCost() case_InferenceUsage_Cost {
+	if x == nil {
+		return InferenceUsage_Cost_not_set_case
+	}
+	switch x.xxx_hidden_Cost.(type) {
+	case *inferenceUsage_TokenCost:
+		return InferenceUsage_TokenCost_case
+	case *inferenceUsage_EstimatedTokenCost:
+		return InferenceUsage_EstimatedTokenCost_case
+	default:
+		return InferenceUsage_Cost_not_set_case
+	}
 }
 
 type InferenceUsage_builder struct {
@@ -1642,8 +1688,12 @@ type InferenceUsage_builder struct {
 
 	// The total number of tokens incurred of each type
 	TokenCount *TokenCount
+	// Fields of oneof xxx_hidden_Cost:
 	// The cost in US cents of each type of inference token incurred
 	TokenCost *TokenCost
+	// Provider list-price estimates in US cents, not charges billed by Warp.
+	EstimatedTokenCost *TokenCost
+	// -- end of xxx_hidden_Cost
 	// The number of web searches performed
 	WebSearchCount *uint32
 	// The cumulative cost of the web searches performed in US cents
@@ -1656,8 +1706,6 @@ type InferenceUsage_builder struct {
 	WebFetchCostInCents *float32
 	// The cumulative cost of requested web-fetch pages in credits.
 	WebFetchCostInCredits *float32
-	// Provider list-price estimates in US cents, not charges billed by Warp.
-	EstimatedTokenCost *TokenCost
 }
 
 func (b0 InferenceUsage_builder) Build() *InferenceUsage {
@@ -1665,34 +1713,66 @@ func (b0 InferenceUsage_builder) Build() *InferenceUsage {
 	b, x := &b0, m0
 	_, _ = b, x
 	x.xxx_hidden_TokenCount = b.TokenCount
-	x.xxx_hidden_TokenCost = b.TokenCost
+	if b.TokenCost != nil {
+		x.xxx_hidden_Cost = &inferenceUsage_TokenCost{b.TokenCost}
+	}
+	if b.EstimatedTokenCost != nil {
+		x.xxx_hidden_Cost = &inferenceUsage_EstimatedTokenCost{b.EstimatedTokenCost}
+	}
 	if b.WebSearchCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 9)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 8)
 		x.xxx_hidden_WebSearchCount = *b.WebSearchCount
 	}
 	if b.WebSearchCostInCents != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 9)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 8)
 		x.xxx_hidden_WebSearchCostInCents = *b.WebSearchCostInCents
 	}
 	if b.WebSearchCostInCredits != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 9)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 8)
 		x.xxx_hidden_WebSearchCostInCredits = *b.WebSearchCostInCredits
 	}
 	if b.WebFetchPageCount != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 9)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 5, 8)
 		x.xxx_hidden_WebFetchPageCount = *b.WebFetchPageCount
 	}
 	if b.WebFetchCostInCents != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 9)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 6, 8)
 		x.xxx_hidden_WebFetchCostInCents = *b.WebFetchCostInCents
 	}
 	if b.WebFetchCostInCredits != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 7, 9)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 7, 8)
 		x.xxx_hidden_WebFetchCostInCredits = *b.WebFetchCostInCredits
 	}
-	x.xxx_hidden_EstimatedTokenCost = b.EstimatedTokenCost
 	return m0
 }
+
+type case_InferenceUsage_Cost protoreflect.FieldNumber
+
+func (x case_InferenceUsage_Cost) String() string {
+	md := file_task_proto_msgTypes[5].Descriptor()
+	if x == 0 {
+		return "not set"
+	}
+	return protoimpl.X.MessageFieldStringOf(md, protoreflect.FieldNumber(x))
+}
+
+type isInferenceUsage_Cost interface {
+	isInferenceUsage_Cost()
+}
+
+type inferenceUsage_TokenCost struct {
+	// The cost in US cents of each type of inference token incurred
+	TokenCost *TokenCost `protobuf:"bytes,2,opt,name=token_cost,json=tokenCost,oneof"`
+}
+
+type inferenceUsage_EstimatedTokenCost struct {
+	// Provider list-price estimates in US cents, not charges billed by Warp.
+	EstimatedTokenCost *TokenCost `protobuf:"bytes,9,opt,name=estimated_token_cost,json=estimatedTokenCost,oneof"`
+}
+
+func (*inferenceUsage_TokenCost) isInferenceUsage_Cost() {}
+
+func (*inferenceUsage_EstimatedTokenCost) isInferenceUsage_Cost() {}
 
 type TokenCost struct {
 	state                                   protoimpl.MessageState `protogen:"opaque.v1"`
@@ -41536,19 +41616,20 @@ const file_task_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\v2#.warp.multi_agent.v1.InferenceUsageR\x05value:\x028\x01\x1ay\n" +
 	"&ClaudeLinkedBillingInferenceUsageEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x129\n" +
-	"\x05value\x18\x02 \x01(\v2#.warp.multi_agent.v1.InferenceUsageR\x05value:\x028\x01\"\xa2\x04\n" +
+	"\x05value\x18\x02 \x01(\v2#.warp.multi_agent.v1.InferenceUsageR\x05value:\x028\x01\"\xae\x04\n" +
 	"\x0eInferenceUsage\x12@\n" +
 	"\vtoken_count\x18\x01 \x01(\v2\x1f.warp.multi_agent.v1.TokenCountR\n" +
-	"tokenCount\x12=\n" +
+	"tokenCount\x12?\n" +
 	"\n" +
-	"token_cost\x18\x02 \x01(\v2\x1e.warp.multi_agent.v1.TokenCostR\ttokenCost\x12(\n" +
+	"token_cost\x18\x02 \x01(\v2\x1e.warp.multi_agent.v1.TokenCostH\x00R\ttokenCost\x12R\n" +
+	"\x14estimated_token_cost\x18\t \x01(\v2\x1e.warp.multi_agent.v1.TokenCostH\x00R\x12estimatedTokenCost\x12(\n" +
 	"\x10web_search_count\x18\x03 \x01(\rR\x0ewebSearchCount\x126\n" +
 	"\x18web_search_cost_in_cents\x18\x04 \x01(\x02R\x14webSearchCostInCents\x12:\n" +
 	"\x1aweb_search_cost_in_credits\x18\x05 \x01(\x02R\x16webSearchCostInCredits\x12/\n" +
 	"\x14web_fetch_page_count\x18\x06 \x01(\rR\x11webFetchPageCount\x124\n" +
 	"\x17web_fetch_cost_in_cents\x18\a \x01(\x02R\x13webFetchCostInCents\x128\n" +
-	"\x19web_fetch_cost_in_credits\x18\b \x01(\x02R\x15webFetchCostInCredits\x12P\n" +
-	"\x14estimated_token_cost\x18\t \x01(\v2\x1e.warp.multi_agent.v1.TokenCostR\x12estimatedTokenCost\"\xeb\x03\n" +
+	"\x19web_fetch_cost_in_credits\x18\b \x01(\x02R\x15webFetchCostInCreditsB\x06\n" +
+	"\x04cost\"\xeb\x03\n" +
 	"\tTokenCost\x12-\n" +
 	"\x13input_cost_in_cents\x18\x01 \x01(\x02R\x10inputCostInCents\x12/\n" +
 	"\x14output_cost_in_cents\x18\x02 \x01(\x02R\x11outputCostInCents\x12A\n" +
@@ -43570,6 +43651,10 @@ func file_task_proto_init() {
 	file_skill_proto_init()
 	file_orchestration_proto_init()
 	file_attribution_proto_init()
+	file_task_proto_msgTypes[5].OneofWrappers = []any{
+		(*inferenceUsage_TokenCost)(nil),
+		(*inferenceUsage_EstimatedTokenCost)(nil),
+	}
 	file_task_proto_msgTypes[8].OneofWrappers = []any{
 		(*agentEvent_LifecycleEvent_)(nil),
 	}
