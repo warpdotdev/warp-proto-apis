@@ -1657,7 +1657,6 @@ type InferenceUsage_builder struct {
 	// The cumulative cost of requested web-fetch pages in credits.
 	WebFetchCostInCredits *float32
 	// Provider list-price estimates in US cents, not charges billed by Warp.
-	// Absent when no estimate was recorded; credits are not populated.
 	EstimatedTokenCost *TokenCost
 }
 
