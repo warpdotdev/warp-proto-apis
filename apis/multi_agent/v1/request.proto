@@ -89,6 +89,10 @@ message Request {
       UserQueryOrigin origin = 5;
       QueryAuthor author = 6;
       ExternalMessage source_message = 7;
+      // Server-admitted reference; receivers must validate it against run-owned state.
+      string github_pr_request_context_id = 8 [ (sensitive) = true ];
+      // Client-generated delivery nonce; carries no requester authority.
+      string client_delivery_id = 9 [ (sensitive) = true ];
     }
 
     // Initial query to spawn the CLI (long-running command) subagent on a

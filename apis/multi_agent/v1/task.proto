@@ -420,6 +420,8 @@ message Message {
       string message_body = 5 [ (sensitive) = true ];
       // Server-selected credit, preserved independently of the agent sender.
       RunAgents.GitHubCommitAttribution github_commit_attribution = 6;
+      // Child-bound reference admitted from an authenticated parent instruction.
+      string github_pr_request_context_id = 7 [ (sensitive) = true ];
     }
   }
 
@@ -484,6 +486,8 @@ message Message {
     // Unset for queries typed directly in a Warp client. `query` remains the
     // assembled prompt the agent sees; this holds the raw source.
     ExternalMessage source_message = 8;
+    // Server-admitted reference; receivers must validate it against run-owned state.
+    string github_pr_request_context_id = 9 [ (sensitive) = true ];
   }
 
   // System queries represent prompts from the Warp client that were
@@ -2241,6 +2245,8 @@ message RunAgents {
   map<string, string> metadata = 10 [ (sensitive) = true ];
   // Server-selected delegation-turn credit. Presence preserves an empty selection.
   GitHubCommitAttribution github_commit_attribution = 11;
+  // Parent request reference; the server validates and binds delegation to each child.
+  string github_pr_request_context_id = 12 [ (sensitive) = true ];
 }
 
 // The result of a RunAgents tool call.
@@ -2302,6 +2308,8 @@ message SendMessageToAgent {
   string message = 3 [ (sensitive) = true ];
   // Server-selected delegation-turn credit. Presence preserves an empty selection.
   RunAgents.GitHubCommitAttribution github_commit_attribution = 4;
+  // Parent request reference; the server validates and binds delegation to each child.
+  string github_pr_request_context_id = 5 [ (sensitive) = true ];
 }
 
 // The result of a SendMessageToAgent tool call.
