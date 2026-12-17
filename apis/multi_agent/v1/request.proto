@@ -542,6 +542,11 @@ message Request {
     // error message instead.
     bool supports_chatgpt_subscription_copy_text = 36;
 
+    // Version 1 supports restoring nested summary archives and rolling back
+    // moves. Zero or unset does not opt in. Leave field 24 unset so older
+    // servers cannot enable replacement based on this capability.
+    uint32 summary_archive_version = 37;
+
     // The model IDs provided in the model config can either be a warp-hosted
     // model ID (e.g. "gemini-2.5-pro") or the `config_key` for a model provided
     // in `custom_model_providers`.
