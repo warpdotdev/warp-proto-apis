@@ -2047,9 +2047,11 @@ message StartRecordingResult {
 }
 
 message NarrateResult {
+  reserved 1;
+  reserved offset_ms;
+
   oneof result {
-    // Elapsed capture time before smart trimming.
-    uint64 offset_ms = 1;
+    google.protobuf.Empty success = 3;
     string error = 2 [ (sensitive) = true ];
   }
 }
