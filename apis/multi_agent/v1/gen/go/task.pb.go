@@ -10015,7 +10015,7 @@ func (x *NarrateResult) ClearError() {
 }
 
 const NarrateResult_Result_not_set_case case_NarrateResult_Result = 0
-const NarrateResult_Success_case case_NarrateResult_Result = 3
+const NarrateResult_Success_case case_NarrateResult_Result = 1
 const NarrateResult_Error_case case_NarrateResult_Result = 2
 
 func (x *NarrateResult) WhichResult() case_NarrateResult_Result {
@@ -10069,7 +10069,7 @@ type isNarrateResult_Result interface {
 }
 
 type narrateResult_Success struct {
-	Success *emptypb.Empty `protobuf:"bytes,3,opt,name=success,oneof"`
+	Success *emptypb.Empty `protobuf:"bytes,1,opt,name=success,oneof"`
 }
 
 type narrateResult_Error struct {
@@ -42949,11 +42949,11 @@ const file_task_proto_rawDesc = "" +
 	"\x0fCaptureSettings\x12\x19\n" +
 	"\bwidth_px\x18\x01 \x01(\x05R\awidthPx\x12\x1b\n" +
 	"\theight_px\x18\x02 \x01(\x05R\bheightPxB\b\n" +
-	"\x06result\"|\n" +
+	"\x06result\"k\n" +
 	"\rNarrateResult\x122\n" +
-	"\asuccess\x18\x03 \x01(\v2\x16.google.protobuf.EmptyH\x00R\asuccess\x12\x1c\n" +
+	"\asuccess\x18\x01 \x01(\v2\x16.google.protobuf.EmptyH\x00R\asuccess\x12\x1c\n" +
 	"\x05error\x18\x02 \x01(\tB\x04\x80\xb5\x18\x01H\x00R\x05errorB\b\n" +
-	"\x06resultJ\x04\b\x01\x10\x02R\toffset_ms\"\x8c\x06\n" +
+	"\x06result\"\x8c\x06\n" +
 	"\x13StopRecordingResult\x12L\n" +
 	"\asuccess\x18\x01 \x01(\v20.warp.multi_agent.v1.StopRecordingResult.SuccessH\x00R\asuccess\x12F\n" +
 	"\x05error\x18\x02 \x01(\v2..warp.multi_agent.v1.StopRecordingResult.ErrorH\x00R\x05error\x12R\n" +

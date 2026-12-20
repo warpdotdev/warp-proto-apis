@@ -2047,11 +2047,8 @@ message StartRecordingResult {
 }
 
 message NarrateResult {
-  reserved 1;
-  reserved offset_ms;
-
   oneof result {
-    google.protobuf.Empty success = 3;
+    google.protobuf.Empty success = 1;
     string error = 2 [ (sensitive) = true ];
   }
 }
