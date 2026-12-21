@@ -5,6 +5,7 @@ package warp.multi_agent.v1;
 import "google/protobuf/go_features.proto";
 import "google/protobuf/empty.proto";
 import "file_content.proto";
+import "options.proto";
 
 option go_package = "github.com/warpdotdev/warp-proto-apis/apis/multi_agent/v1/gen/go;v1";
 option features.(pb.go).api_level = API_OPAQUE;
@@ -22,6 +23,20 @@ message SkillDescriptor {
   string description = 3;
   Provider provider = 5;
   Scope scope = 6;
+  // Present for resolved Factory references. The path above remains the
+  // runtime location used by read_skill, not the repository path.
+  ReferenceSource reference_source = 7;
+
+  message ReferenceSource {
+    // Factory code forge, e.g. GITHUB or GITLAB.
+    string code_forge = 1;
+    // Owner (including any subgroups) and repository, separated by '/'.
+    string repository = 2 [ (sensitive) = true ];
+    // Repository-relative path to SKILL.md, using '/' separators.
+    string path = 3 [ (sensitive) = true ];
+    // SHA-256 of the complete file bytes, including front matter.
+    bytes content_sha256 = 4 [ (sensitive) = true ];
+  }
 
   message Provider {
     oneof type {
