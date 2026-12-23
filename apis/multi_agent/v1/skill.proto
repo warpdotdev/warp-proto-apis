@@ -5,6 +5,7 @@ package warp.multi_agent.v1;
 import "google/protobuf/go_features.proto";
 import "google/protobuf/empty.proto";
 import "file_content.proto";
+import "options.proto";
 
 option go_package = "github.com/warpdotdev/warp-proto-apis/apis/multi_agent/v1/gen/go;v1";
 option features.(pb.go).api_level = API_OPAQUE;
@@ -22,6 +23,7 @@ message SkillDescriptor {
   string description = 3;
   Provider provider = 5;
   Scope scope = 6;
+  ReferencedSkillSource referenced_source = 7;
 
   message Provider {
     oneof type {
@@ -47,6 +49,17 @@ message SkillDescriptor {
     }
   }
 }
+
+// Source identity of a skill selected from a Factory reference.
+message ReferencedSkillSource {
+  string code_forge = 1;
+  string owner = 2 [ (sensitive) = true ];
+  string repo = 3 [ (sensitive) = true ];
+  // The path to SKILL.md relative to the source repository root.
+  string path = 4 [ (sensitive) = true ];
+  string resolved_sha = 5 [ (sensitive) = true ];
+}
+
 // A lightweight reference to a skill.
 // Unlike Skill, this does not include resolved metadata or file content.
 message SkillRef {

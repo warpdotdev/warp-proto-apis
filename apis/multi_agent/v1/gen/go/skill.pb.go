@@ -24,16 +24,17 @@ const (
 
 // A complete descriptor of a skill without file content.
 type SkillDescriptor struct {
-	state                     protoimpl.MessageState           `protogen:"opaque.v1"`
-	xxx_hidden_SkillReference isSkillDescriptor_SkillReference `protobuf_oneof:"skill_reference"`
-	xxx_hidden_Name           *string                          `protobuf:"bytes,2,opt,name=name"`
-	xxx_hidden_Description    *string                          `protobuf:"bytes,3,opt,name=description"`
-	xxx_hidden_Provider       *SkillDescriptor_Provider        `protobuf:"bytes,5,opt,name=provider"`
-	xxx_hidden_Scope          *SkillDescriptor_Scope           `protobuf:"bytes,6,opt,name=scope"`
-	XXX_raceDetectHookData    protoimpl.RaceDetectHookData
-	XXX_presence              [1]uint32
-	unknownFields             protoimpl.UnknownFields
-	sizeCache                 protoimpl.SizeCache
+	state                       protoimpl.MessageState           `protogen:"opaque.v1"`
+	xxx_hidden_SkillReference   isSkillDescriptor_SkillReference `protobuf_oneof:"skill_reference"`
+	xxx_hidden_Name             *string                          `protobuf:"bytes,2,opt,name=name"`
+	xxx_hidden_Description      *string                          `protobuf:"bytes,3,opt,name=description"`
+	xxx_hidden_Provider         *SkillDescriptor_Provider        `protobuf:"bytes,5,opt,name=provider"`
+	xxx_hidden_Scope            *SkillDescriptor_Scope           `protobuf:"bytes,6,opt,name=scope"`
+	xxx_hidden_ReferencedSource *ReferencedSkillSource           `protobuf:"bytes,7,opt,name=referenced_source,json=referencedSource"`
+	XXX_raceDetectHookData      protoimpl.RaceDetectHookData
+	XXX_presence                [1]uint32
+	unknownFields               protoimpl.UnknownFields
+	sizeCache                   protoimpl.SizeCache
 }
 
 func (x *SkillDescriptor) Reset() {
@@ -113,6 +114,13 @@ func (x *SkillDescriptor) GetScope() *SkillDescriptor_Scope {
 	return nil
 }
 
+func (x *SkillDescriptor) GetReferencedSource() *ReferencedSkillSource {
+	if x != nil {
+		return x.xxx_hidden_ReferencedSource
+	}
+	return nil
+}
+
 func (x *SkillDescriptor) SetPath(v string) {
 	x.xxx_hidden_SkillReference = &skillDescriptor_Path{v}
 }
@@ -123,12 +131,12 @@ func (x *SkillDescriptor) SetBundledSkillId(v string) {
 
 func (x *SkillDescriptor) SetName(v string) {
 	x.xxx_hidden_Name = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 5)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 6)
 }
 
 func (x *SkillDescriptor) SetDescription(v string) {
 	x.xxx_hidden_Description = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 5)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 6)
 }
 
 func (x *SkillDescriptor) SetProvider(v *SkillDescriptor_Provider) {
@@ -137,6 +145,10 @@ func (x *SkillDescriptor) SetProvider(v *SkillDescriptor_Provider) {
 
 func (x *SkillDescriptor) SetScope(v *SkillDescriptor_Scope) {
 	x.xxx_hidden_Scope = v
+}
+
+func (x *SkillDescriptor) SetReferencedSource(v *ReferencedSkillSource) {
+	x.xxx_hidden_ReferencedSource = v
 }
 
 func (x *SkillDescriptor) HasSkillReference() bool {
@@ -190,6 +202,13 @@ func (x *SkillDescriptor) HasScope() bool {
 	return x.xxx_hidden_Scope != nil
 }
 
+func (x *SkillDescriptor) HasReferencedSource() bool {
+	if x == nil {
+		return false
+	}
+	return x.xxx_hidden_ReferencedSource != nil
+}
+
 func (x *SkillDescriptor) ClearSkillReference() {
 	x.xxx_hidden_SkillReference = nil
 }
@@ -224,6 +243,10 @@ func (x *SkillDescriptor) ClearScope() {
 	x.xxx_hidden_Scope = nil
 }
 
+func (x *SkillDescriptor) ClearReferencedSource() {
+	x.xxx_hidden_ReferencedSource = nil
+}
+
 const SkillDescriptor_SkillReference_not_set_case case_SkillDescriptor_SkillReference = 0
 const SkillDescriptor_Path_case case_SkillDescriptor_SkillReference = 1
 const SkillDescriptor_BundledSkillId_case case_SkillDescriptor_SkillReference = 4
@@ -251,10 +274,11 @@ type SkillDescriptor_builder struct {
 	// Unique identifier for a skill bundled with the client.
 	BundledSkillId *string
 	// -- end of xxx_hidden_SkillReference
-	Name        *string
-	Description *string
-	Provider    *SkillDescriptor_Provider
-	Scope       *SkillDescriptor_Scope
+	Name             *string
+	Description      *string
+	Provider         *SkillDescriptor_Provider
+	Scope            *SkillDescriptor_Scope
+	ReferencedSource *ReferencedSkillSource
 }
 
 func (b0 SkillDescriptor_builder) Build() *SkillDescriptor {
@@ -268,15 +292,16 @@ func (b0 SkillDescriptor_builder) Build() *SkillDescriptor {
 		x.xxx_hidden_SkillReference = &skillDescriptor_BundledSkillId{*b.BundledSkillId}
 	}
 	if b.Name != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 5)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 6)
 		x.xxx_hidden_Name = b.Name
 	}
 	if b.Description != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 5)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 6)
 		x.xxx_hidden_Description = b.Description
 	}
 	x.xxx_hidden_Provider = b.Provider
 	x.xxx_hidden_Scope = b.Scope
+	x.xxx_hidden_ReferencedSource = b.ReferencedSource
 	return m0
 }
 
@@ -308,6 +333,218 @@ func (*skillDescriptor_Path) isSkillDescriptor_SkillReference() {}
 
 func (*skillDescriptor_BundledSkillId) isSkillDescriptor_SkillReference() {}
 
+// Source identity of a skill selected from a Factory reference.
+type ReferencedSkillSource struct {
+	state                  protoimpl.MessageState `protogen:"opaque.v1"`
+	xxx_hidden_CodeForge   *string                `protobuf:"bytes,1,opt,name=code_forge,json=codeForge"`
+	xxx_hidden_Owner       *string                `protobuf:"bytes,2,opt,name=owner"`
+	xxx_hidden_Repo        *string                `protobuf:"bytes,3,opt,name=repo"`
+	xxx_hidden_Path        *string                `protobuf:"bytes,4,opt,name=path"`
+	xxx_hidden_ResolvedSha *string                `protobuf:"bytes,5,opt,name=resolved_sha,json=resolvedSha"`
+	XXX_raceDetectHookData protoimpl.RaceDetectHookData
+	XXX_presence           [1]uint32
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *ReferencedSkillSource) Reset() {
+	*x = ReferencedSkillSource{}
+	mi := &file_skill_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReferencedSkillSource) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReferencedSkillSource) ProtoMessage() {}
+
+func (x *ReferencedSkillSource) ProtoReflect() protoreflect.Message {
+	mi := &file_skill_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+func (x *ReferencedSkillSource) GetCodeForge() string {
+	if x != nil {
+		if x.xxx_hidden_CodeForge != nil {
+			return *x.xxx_hidden_CodeForge
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *ReferencedSkillSource) GetOwner() string {
+	if x != nil {
+		if x.xxx_hidden_Owner != nil {
+			return *x.xxx_hidden_Owner
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *ReferencedSkillSource) GetRepo() string {
+	if x != nil {
+		if x.xxx_hidden_Repo != nil {
+			return *x.xxx_hidden_Repo
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *ReferencedSkillSource) GetPath() string {
+	if x != nil {
+		if x.xxx_hidden_Path != nil {
+			return *x.xxx_hidden_Path
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *ReferencedSkillSource) GetResolvedSha() string {
+	if x != nil {
+		if x.xxx_hidden_ResolvedSha != nil {
+			return *x.xxx_hidden_ResolvedSha
+		}
+		return ""
+	}
+	return ""
+}
+
+func (x *ReferencedSkillSource) SetCodeForge(v string) {
+	x.xxx_hidden_CodeForge = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 5)
+}
+
+func (x *ReferencedSkillSource) SetOwner(v string) {
+	x.xxx_hidden_Owner = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 1, 5)
+}
+
+func (x *ReferencedSkillSource) SetRepo(v string) {
+	x.xxx_hidden_Repo = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 2, 5)
+}
+
+func (x *ReferencedSkillSource) SetPath(v string) {
+	x.xxx_hidden_Path = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 5)
+}
+
+func (x *ReferencedSkillSource) SetResolvedSha(v string) {
+	x.xxx_hidden_ResolvedSha = &v
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 4, 5)
+}
+
+func (x *ReferencedSkillSource) HasCodeForge() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 0)
+}
+
+func (x *ReferencedSkillSource) HasOwner() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 1)
+}
+
+func (x *ReferencedSkillSource) HasRepo() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 2)
+}
+
+func (x *ReferencedSkillSource) HasPath() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 3)
+}
+
+func (x *ReferencedSkillSource) HasResolvedSha() bool {
+	if x == nil {
+		return false
+	}
+	return protoimpl.X.Present(&(x.XXX_presence[0]), 4)
+}
+
+func (x *ReferencedSkillSource) ClearCodeForge() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
+	x.xxx_hidden_CodeForge = nil
+}
+
+func (x *ReferencedSkillSource) ClearOwner() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 1)
+	x.xxx_hidden_Owner = nil
+}
+
+func (x *ReferencedSkillSource) ClearRepo() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 2)
+	x.xxx_hidden_Repo = nil
+}
+
+func (x *ReferencedSkillSource) ClearPath() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 3)
+	x.xxx_hidden_Path = nil
+}
+
+func (x *ReferencedSkillSource) ClearResolvedSha() {
+	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 4)
+	x.xxx_hidden_ResolvedSha = nil
+}
+
+type ReferencedSkillSource_builder struct {
+	_ [0]func() // Prevents comparability and use of unkeyed literals for the builder.
+
+	CodeForge *string
+	Owner     *string
+	Repo      *string
+	// The path to SKILL.md relative to the source repository root.
+	Path        *string
+	ResolvedSha *string
+}
+
+func (b0 ReferencedSkillSource_builder) Build() *ReferencedSkillSource {
+	m0 := &ReferencedSkillSource{}
+	b, x := &b0, m0
+	_, _ = b, x
+	if b.CodeForge != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 5)
+		x.xxx_hidden_CodeForge = b.CodeForge
+	}
+	if b.Owner != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 1, 5)
+		x.xxx_hidden_Owner = b.Owner
+	}
+	if b.Repo != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 2, 5)
+		x.xxx_hidden_Repo = b.Repo
+	}
+	if b.Path != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 5)
+		x.xxx_hidden_Path = b.Path
+	}
+	if b.ResolvedSha != nil {
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 4, 5)
+		x.xxx_hidden_ResolvedSha = b.ResolvedSha
+	}
+	return m0
+}
+
 // A lightweight reference to a skill.
 // Unlike Skill, this does not include resolved metadata or file content.
 type SkillRef struct {
@@ -319,7 +556,7 @@ type SkillRef struct {
 
 func (x *SkillRef) Reset() {
 	*x = SkillRef{}
-	mi := &file_skill_proto_msgTypes[1]
+	mi := &file_skill_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -331,7 +568,7 @@ func (x *SkillRef) String() string {
 func (*SkillRef) ProtoMessage() {}
 
 func (x *SkillRef) ProtoReflect() protoreflect.Message {
-	mi := &file_skill_proto_msgTypes[1]
+	mi := &file_skill_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -452,7 +689,7 @@ func (b0 SkillRef_builder) Build() *SkillRef {
 type case_SkillRef_SkillReference protoreflect.FieldNumber
 
 func (x case_SkillRef_SkillReference) String() string {
-	md := file_skill_proto_msgTypes[1].Descriptor()
+	md := file_skill_proto_msgTypes[2].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -489,7 +726,7 @@ type Skill struct {
 
 func (x *Skill) Reset() {
 	*x = Skill{}
-	mi := &file_skill_proto_msgTypes[2]
+	mi := &file_skill_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -501,7 +738,7 @@ func (x *Skill) String() string {
 func (*Skill) ProtoMessage() {}
 
 func (x *Skill) ProtoReflect() protoreflect.Message {
-	mi := &file_skill_proto_msgTypes[2]
+	mi := &file_skill_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -581,7 +818,7 @@ type SkillDescriptor_Provider struct {
 
 func (x *SkillDescriptor_Provider) Reset() {
 	*x = SkillDescriptor_Provider{}
-	mi := &file_skill_proto_msgTypes[3]
+	mi := &file_skill_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -593,7 +830,7 @@ func (x *SkillDescriptor_Provider) String() string {
 func (*SkillDescriptor_Provider) ProtoMessage() {}
 
 func (x *SkillDescriptor_Provider) ProtoReflect() protoreflect.Message {
-	mi := &file_skill_proto_msgTypes[3]
+	mi := &file_skill_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1062,7 +1299,7 @@ func (b0 SkillDescriptor_Provider_builder) Build() *SkillDescriptor_Provider {
 type case_SkillDescriptor_Provider_Type protoreflect.FieldNumber
 
 func (x case_SkillDescriptor_Provider_Type) String() string {
-	md := file_skill_proto_msgTypes[3].Descriptor()
+	md := file_skill_proto_msgTypes[4].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -1148,7 +1385,7 @@ type SkillDescriptor_Scope struct {
 
 func (x *SkillDescriptor_Scope) Reset() {
 	*x = SkillDescriptor_Scope{}
-	mi := &file_skill_proto_msgTypes[4]
+	mi := &file_skill_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1160,7 +1397,7 @@ func (x *SkillDescriptor_Scope) String() string {
 func (*SkillDescriptor_Scope) ProtoMessage() {}
 
 func (x *SkillDescriptor_Scope) ProtoReflect() protoreflect.Message {
-	mi := &file_skill_proto_msgTypes[4]
+	mi := &file_skill_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1325,7 +1562,7 @@ func (b0 SkillDescriptor_Scope_builder) Build() *SkillDescriptor_Scope {
 type case_SkillDescriptor_Scope_Type protoreflect.FieldNumber
 
 func (x case_SkillDescriptor_Scope_Type) String() string {
-	md := file_skill_proto_msgTypes[4].Descriptor()
+	md := file_skill_proto_msgTypes[5].Descriptor()
 	if x == 0 {
 		return "not set"
 	}
@@ -1358,14 +1595,15 @@ var File_skill_proto protoreflect.FileDescriptor
 
 const file_skill_proto_rawDesc = "" +
 	"\n" +
-	"\vskill.proto\x12\x13warp.multi_agent.v1\x1a!google/protobuf/go_features.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x12file_content.proto\"\x87\b\n" +
+	"\vskill.proto\x12\x13warp.multi_agent.v1\x1a!google/protobuf/go_features.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x12file_content.proto\x1a\roptions.proto\"\xe0\b\n" +
 	"\x0fSkillDescriptor\x12\x14\n" +
 	"\x04path\x18\x01 \x01(\tH\x00R\x04path\x12*\n" +
 	"\x10bundled_skill_id\x18\x04 \x01(\tH\x00R\x0ebundledSkillId\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
 	"\vdescription\x18\x03 \x01(\tR\vdescription\x12I\n" +
 	"\bprovider\x18\x05 \x01(\v2-.warp.multi_agent.v1.SkillDescriptor.ProviderR\bprovider\x12@\n" +
-	"\x05scope\x18\x06 \x01(\v2*.warp.multi_agent.v1.SkillDescriptor.ScopeR\x05scope\x1a\xb3\x04\n" +
+	"\x05scope\x18\x06 \x01(\v2*.warp.multi_agent.v1.SkillDescriptor.ScopeR\x05scope\x12W\n" +
+	"\x11referenced_source\x18\a \x01(\v2*.warp.multi_agent.v1.ReferencedSkillSourceR\x10referencedSource\x1a\xb3\x04\n" +
 	"\bProvider\x12,\n" +
 	"\x04warp\x18\x01 \x01(\v2\x16.google.protobuf.EmptyH\x00R\x04warp\x120\n" +
 	"\x06agents\x18\x02 \x01(\v2\x16.google.protobuf.EmptyH\x00R\x06agents\x120\n" +
@@ -1385,7 +1623,14 @@ const file_skill_proto_rawDesc = "" +
 	"\aproject\x18\x02 \x01(\v2\x16.google.protobuf.EmptyH\x00R\aproject\x122\n" +
 	"\abundled\x18\x03 \x01(\v2\x16.google.protobuf.EmptyH\x00R\abundledB\x06\n" +
 	"\x04typeB\x11\n" +
-	"\x0fskill_reference\"_\n" +
+	"\x0fskill_reference\"\xaf\x01\n" +
+	"\x15ReferencedSkillSource\x12\x1d\n" +
+	"\n" +
+	"code_forge\x18\x01 \x01(\tR\tcodeForge\x12\x1a\n" +
+	"\x05owner\x18\x02 \x01(\tB\x04\x80\xb5\x18\x01R\x05owner\x12\x18\n" +
+	"\x04repo\x18\x03 \x01(\tB\x04\x80\xb5\x18\x01R\x04repo\x12\x18\n" +
+	"\x04path\x18\x04 \x01(\tB\x04\x80\xb5\x18\x01R\x04path\x12'\n" +
+	"\fresolved_sha\x18\x05 \x01(\tB\x04\x80\xb5\x18\x01R\vresolvedSha\"_\n" +
 	"\bSkillRef\x12\x14\n" +
 	"\x04path\x18\x01 \x01(\tH\x00R\x04path\x12*\n" +
 	"\x10bundled_skill_id\x18\x02 \x01(\tH\x00R\x0ebundledSkillIdB\x11\n" +
@@ -1396,40 +1641,42 @@ const file_skill_proto_rawDesc = "" +
 	"descriptor\x12:\n" +
 	"\acontent\x18\x02 \x01(\v2 .warp.multi_agent.v1.FileContentR\acontentBMZCgithub.com/warpdotdev/warp-proto-apis/apis/multi_agent/v1/gen/go;v1\x92\x03\x05\xd2>\x02\x10\x03b\beditionsp\xe8\a"
 
-var file_skill_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_skill_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_skill_proto_goTypes = []any{
 	(*SkillDescriptor)(nil),          // 0: warp.multi_agent.v1.SkillDescriptor
-	(*SkillRef)(nil),                 // 1: warp.multi_agent.v1.SkillRef
-	(*Skill)(nil),                    // 2: warp.multi_agent.v1.Skill
-	(*SkillDescriptor_Provider)(nil), // 3: warp.multi_agent.v1.SkillDescriptor.Provider
-	(*SkillDescriptor_Scope)(nil),    // 4: warp.multi_agent.v1.SkillDescriptor.Scope
-	(*FileContent)(nil),              // 5: warp.multi_agent.v1.FileContent
-	(*emptypb.Empty)(nil),            // 6: google.protobuf.Empty
+	(*ReferencedSkillSource)(nil),    // 1: warp.multi_agent.v1.ReferencedSkillSource
+	(*SkillRef)(nil),                 // 2: warp.multi_agent.v1.SkillRef
+	(*Skill)(nil),                    // 3: warp.multi_agent.v1.Skill
+	(*SkillDescriptor_Provider)(nil), // 4: warp.multi_agent.v1.SkillDescriptor.Provider
+	(*SkillDescriptor_Scope)(nil),    // 5: warp.multi_agent.v1.SkillDescriptor.Scope
+	(*FileContent)(nil),              // 6: warp.multi_agent.v1.FileContent
+	(*emptypb.Empty)(nil),            // 7: google.protobuf.Empty
 }
 var file_skill_proto_depIdxs = []int32{
-	3,  // 0: warp.multi_agent.v1.SkillDescriptor.provider:type_name -> warp.multi_agent.v1.SkillDescriptor.Provider
-	4,  // 1: warp.multi_agent.v1.SkillDescriptor.scope:type_name -> warp.multi_agent.v1.SkillDescriptor.Scope
-	0,  // 2: warp.multi_agent.v1.Skill.descriptor:type_name -> warp.multi_agent.v1.SkillDescriptor
-	5,  // 3: warp.multi_agent.v1.Skill.content:type_name -> warp.multi_agent.v1.FileContent
-	6,  // 4: warp.multi_agent.v1.SkillDescriptor.Provider.warp:type_name -> google.protobuf.Empty
-	6,  // 5: warp.multi_agent.v1.SkillDescriptor.Provider.agents:type_name -> google.protobuf.Empty
-	6,  // 6: warp.multi_agent.v1.SkillDescriptor.Provider.claude:type_name -> google.protobuf.Empty
-	6,  // 7: warp.multi_agent.v1.SkillDescriptor.Provider.codex:type_name -> google.protobuf.Empty
-	6,  // 8: warp.multi_agent.v1.SkillDescriptor.Provider.cursor:type_name -> google.protobuf.Empty
-	6,  // 9: warp.multi_agent.v1.SkillDescriptor.Provider.gemini:type_name -> google.protobuf.Empty
-	6,  // 10: warp.multi_agent.v1.SkillDescriptor.Provider.copilot:type_name -> google.protobuf.Empty
-	6,  // 11: warp.multi_agent.v1.SkillDescriptor.Provider.droid:type_name -> google.protobuf.Empty
-	6,  // 12: warp.multi_agent.v1.SkillDescriptor.Provider.github:type_name -> google.protobuf.Empty
-	6,  // 13: warp.multi_agent.v1.SkillDescriptor.Provider.open_code:type_name -> google.protobuf.Empty
-	6,  // 14: warp.multi_agent.v1.SkillDescriptor.Provider.kiro:type_name -> google.protobuf.Empty
-	6,  // 15: warp.multi_agent.v1.SkillDescriptor.Scope.home:type_name -> google.protobuf.Empty
-	6,  // 16: warp.multi_agent.v1.SkillDescriptor.Scope.project:type_name -> google.protobuf.Empty
-	6,  // 17: warp.multi_agent.v1.SkillDescriptor.Scope.bundled:type_name -> google.protobuf.Empty
-	18, // [18:18] is the sub-list for method output_type
-	18, // [18:18] is the sub-list for method input_type
-	18, // [18:18] is the sub-list for extension type_name
-	18, // [18:18] is the sub-list for extension extendee
-	0,  // [0:18] is the sub-list for field type_name
+	4,  // 0: warp.multi_agent.v1.SkillDescriptor.provider:type_name -> warp.multi_agent.v1.SkillDescriptor.Provider
+	5,  // 1: warp.multi_agent.v1.SkillDescriptor.scope:type_name -> warp.multi_agent.v1.SkillDescriptor.Scope
+	1,  // 2: warp.multi_agent.v1.SkillDescriptor.referenced_source:type_name -> warp.multi_agent.v1.ReferencedSkillSource
+	0,  // 3: warp.multi_agent.v1.Skill.descriptor:type_name -> warp.multi_agent.v1.SkillDescriptor
+	6,  // 4: warp.multi_agent.v1.Skill.content:type_name -> warp.multi_agent.v1.FileContent
+	7,  // 5: warp.multi_agent.v1.SkillDescriptor.Provider.warp:type_name -> google.protobuf.Empty
+	7,  // 6: warp.multi_agent.v1.SkillDescriptor.Provider.agents:type_name -> google.protobuf.Empty
+	7,  // 7: warp.multi_agent.v1.SkillDescriptor.Provider.claude:type_name -> google.protobuf.Empty
+	7,  // 8: warp.multi_agent.v1.SkillDescriptor.Provider.codex:type_name -> google.protobuf.Empty
+	7,  // 9: warp.multi_agent.v1.SkillDescriptor.Provider.cursor:type_name -> google.protobuf.Empty
+	7,  // 10: warp.multi_agent.v1.SkillDescriptor.Provider.gemini:type_name -> google.protobuf.Empty
+	7,  // 11: warp.multi_agent.v1.SkillDescriptor.Provider.copilot:type_name -> google.protobuf.Empty
+	7,  // 12: warp.multi_agent.v1.SkillDescriptor.Provider.droid:type_name -> google.protobuf.Empty
+	7,  // 13: warp.multi_agent.v1.SkillDescriptor.Provider.github:type_name -> google.protobuf.Empty
+	7,  // 14: warp.multi_agent.v1.SkillDescriptor.Provider.open_code:type_name -> google.protobuf.Empty
+	7,  // 15: warp.multi_agent.v1.SkillDescriptor.Provider.kiro:type_name -> google.protobuf.Empty
+	7,  // 16: warp.multi_agent.v1.SkillDescriptor.Scope.home:type_name -> google.protobuf.Empty
+	7,  // 17: warp.multi_agent.v1.SkillDescriptor.Scope.project:type_name -> google.protobuf.Empty
+	7,  // 18: warp.multi_agent.v1.SkillDescriptor.Scope.bundled:type_name -> google.protobuf.Empty
+	19, // [19:19] is the sub-list for method output_type
+	19, // [19:19] is the sub-list for method input_type
+	19, // [19:19] is the sub-list for extension type_name
+	19, // [19:19] is the sub-list for extension extendee
+	0,  // [0:19] is the sub-list for field type_name
 }
 
 func init() { file_skill_proto_init() }
@@ -1438,15 +1685,16 @@ func file_skill_proto_init() {
 		return
 	}
 	file_file_content_proto_init()
+	file_options_proto_init()
 	file_skill_proto_msgTypes[0].OneofWrappers = []any{
 		(*skillDescriptor_Path)(nil),
 		(*skillDescriptor_BundledSkillId)(nil),
 	}
-	file_skill_proto_msgTypes[1].OneofWrappers = []any{
+	file_skill_proto_msgTypes[2].OneofWrappers = []any{
 		(*skillRef_Path)(nil),
 		(*skillRef_BundledSkillId)(nil),
 	}
-	file_skill_proto_msgTypes[3].OneofWrappers = []any{
+	file_skill_proto_msgTypes[4].OneofWrappers = []any{
 		(*skillDescriptor_Provider_Warp)(nil),
 		(*skillDescriptor_Provider_Agents)(nil),
 		(*skillDescriptor_Provider_Claude)(nil),
@@ -1459,7 +1707,7 @@ func file_skill_proto_init() {
 		(*skillDescriptor_Provider_OpenCode)(nil),
 		(*skillDescriptor_Provider_Kiro)(nil),
 	}
-	file_skill_proto_msgTypes[4].OneofWrappers = []any{
+	file_skill_proto_msgTypes[5].OneofWrappers = []any{
 		(*skillDescriptor_Scope_Home)(nil),
 		(*skillDescriptor_Scope_Project)(nil),
 		(*skillDescriptor_Scope_Bundled)(nil),
@@ -1470,7 +1718,7 @@ func file_skill_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_skill_proto_rawDesc), len(file_skill_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   5,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
