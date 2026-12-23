@@ -645,6 +645,11 @@ message Message {
       WaitForEvents wait_for_events = 36;
       StartRecording start_recording = 37;
       StopRecording stop_recording = 38;
+      Narrate narrate = 39;
+    }
+
+    message Narrate {
+      string text = 1 [ (sensitive) = true ];
     }
 
     // A tool call to fetch a conversation's tasks from the client.
@@ -1320,6 +1325,7 @@ message Message {
       StopRecordingResult stop_recording = 42;
       // An agent hook denied the tool call before it ran. Valid for any tool.
       DeniedByHook denied_by_hook = 43;
+      NarrateResult narrate = 44;
     }
 
     // Result of a server-side tool call.
@@ -2040,6 +2046,16 @@ message StartRecordingResult {
   }
 }
 
+message NarrateResult {
+  oneof result {
+    Success success = 1;
+    Error error = 2;
+  }
+
+  message Success {}
+  message Error { string message = 1 [ (sensitive) = true ]; }
+}
+
 // Result of a `StopRecording` tool call.
 message StopRecordingResult {
   oneof result {
@@ -2147,6 +2163,7 @@ enum ToolType {
   WAIT_FOR_EVENTS = 33;
   START_RECORDING = 34;
   STOP_RECORDING = 35;
+  NARRATE = 36;
 }
 
 message UserQueryMode {

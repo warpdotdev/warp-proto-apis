@@ -225,6 +225,7 @@ message Request {
         StopRecordingResult stop_recording = 37;
         // An agent hook denied the tool call before it ran. Valid for any tool.
         DeniedByHook denied_by_hook = 38;
+        NarrateResult narrate = 39;
       }
     }
 
