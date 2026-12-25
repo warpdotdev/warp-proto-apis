@@ -646,10 +646,29 @@ message Message {
       StartRecording start_recording = 37;
       StopRecording stop_recording = 38;
       Narrate narrate = 39;
+      RunCode run_code = 40;
     }
 
     message Narrate {
       string text = 1 [ (sensitive) = true ];
+    }
+
+    // A tool call to execute a script in a sandbox with bridged access to
+    // local read and search tools.
+    message RunCode {
+      // Source code to execute.
+      string code = 1 [ (sensitive) = true ];
+
+      // Script language identifier (e.g. "javascript", "python"). Empty uses
+      // the client's default language.
+      string language = 2;
+
+      // Execution timeout in milliseconds. Zero uses the client default.
+      uint32 timeout_ms = 3;
+
+      // Working directory for script execution and relative bridged tool paths.
+      // Empty uses the current task working directory.
+      string working_directory = 4 [ (sensitive) = true ];
     }
 
     // A tool call to fetch a conversation's tasks from the client.
@@ -1326,6 +1345,7 @@ message Message {
       // An agent hook denied the tool call before it ran. Valid for any tool.
       DeniedByHook denied_by_hook = 43;
       NarrateResult narrate = 44;
+      RunCodeResult run_code = 45;
     }
 
     // Result of a server-side tool call.
@@ -2056,6 +2076,65 @@ message NarrateResult {
   message Error { string message = 1 [ (sensitive) = true ]; }
 }
 
+// Result of a `RunCode` tool call.
+message RunCodeResult {
+  oneof result {
+    Success success = 1;
+    Error error = 2;
+  }
+
+  // Execution and bridged tool-call telemetry populated on both success and
+  // error when available.
+  ExecutionStats stats = 3;
+
+  message Success {
+    // Bounded script output (stdout and/or formatted return value).
+    string output = 1 [ (sensitive) = true ];
+    // Bounded stderr output, if any.
+    string stderr = 2 [ (sensitive) = true ];
+    // True when `output` or `stderr` was truncated to fit the client byte cap.
+    bool truncated = 3;
+  }
+
+  message Error {
+    // Human-readable error summary.
+    string message = 1 [ (sensitive) = true ];
+    // Structured error category.
+    ErrorKind kind = 2;
+    // Bounded stack trace or traceback, if available.
+    string traceback = 3 [ (sensitive) = true ];
+    // Bounded partial output produced before failure, if any.
+    string partial_output = 4 [ (sensitive) = true ];
+    // True when `traceback` or `partial_output` was truncated.
+    bool truncated = 5;
+  }
+
+  enum ErrorKind {
+    ERROR_KIND_UNSPECIFIED = 0;
+    ERROR_KIND_SYNTAX = 1;
+    ERROR_KIND_RUNTIME = 2;
+    ERROR_KIND_TIMEOUT = 3;
+    ERROR_KIND_BRIDGE = 4;
+    ERROR_KIND_RUNTIME_UNAVAILABLE = 5;
+    ERROR_KIND_UNSUPPORTED_LANGUAGE = 6;
+    ERROR_KIND_RESOURCE_LIMIT = 7;
+  }
+
+  message ExecutionStats {
+    // Wall-clock execution duration in milliseconds.
+    uint64 duration_ms = 1;
+    // Total bridged tool invocations executed during this script run.
+    uint32 total_bridged_tool_calls = 2;
+    // Per-tool invocation counts keyed by bridged tool name (e.g. "read_file",
+    // "grep", "glob", "search_codebase").
+    map<string, uint32> bridged_tool_call_counts = 3;
+    // Un-truncated output size in bytes before client capping.
+    uint64 raw_output_bytes = 4;
+    // Output size in bytes returned in the result after capping.
+    uint64 returned_output_bytes = 5;
+  }
+}
+
 // Result of a `StopRecording` tool call.
 message StopRecordingResult {
   oneof result {
@@ -2164,6 +2243,7 @@ enum ToolType {
   START_RECORDING = 34;
   STOP_RECORDING = 35;
   NARRATE = 36;
+  RUN_CODE = 37;
 }
 
 message UserQueryMode {
