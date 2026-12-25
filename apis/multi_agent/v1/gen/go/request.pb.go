@@ -3543,6 +3543,15 @@ func (x *Request_Input_ToolCallResult) GetNarrate() *NarrateResult {
 	return nil
 }
 
+func (x *Request_Input_ToolCallResult) GetRunCode() *RunCodeResult {
+	if x != nil {
+		if x, ok := x.xxx_hidden_Result.(*request_Input_ToolCallResult_RunCode); ok {
+			return x.RunCode
+		}
+	}
+	return nil
+}
+
 func (x *Request_Input_ToolCallResult) SetToolCallId(v string) {
 	x.xxx_hidden_ToolCallId = &v
 	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 2)
@@ -3826,6 +3835,14 @@ func (x *Request_Input_ToolCallResult) SetNarrate(v *NarrateResult) {
 		return
 	}
 	x.xxx_hidden_Result = &request_Input_ToolCallResult_Narrate{v}
+}
+
+func (x *Request_Input_ToolCallResult) SetRunCode(v *RunCodeResult) {
+	if v == nil {
+		x.xxx_hidden_Result = nil
+		return
+	}
+	x.xxx_hidden_Result = &request_Input_ToolCallResult_RunCode{v}
 }
 
 func (x *Request_Input_ToolCallResult) HasToolCallId() bool {
@@ -4122,6 +4139,14 @@ func (x *Request_Input_ToolCallResult) HasNarrate() bool {
 	return ok
 }
 
+func (x *Request_Input_ToolCallResult) HasRunCode() bool {
+	if x == nil {
+		return false
+	}
+	_, ok := x.xxx_hidden_Result.(*request_Input_ToolCallResult_RunCode)
+	return ok
+}
+
 func (x *Request_Input_ToolCallResult) ClearToolCallId() {
 	protoimpl.X.ClearPresent(&(x.XXX_presence[0]), 0)
 	x.xxx_hidden_ToolCallId = nil
@@ -4341,6 +4366,12 @@ func (x *Request_Input_ToolCallResult) ClearNarrate() {
 	}
 }
 
+func (x *Request_Input_ToolCallResult) ClearRunCode() {
+	if _, ok := x.xxx_hidden_Result.(*request_Input_ToolCallResult_RunCode); ok {
+		x.xxx_hidden_Result = nil
+	}
+}
+
 const Request_Input_ToolCallResult_Result_not_set_case case_Request_Input_ToolCallResult_Result = 0
 const Request_Input_ToolCallResult_RunShellCommand_case case_Request_Input_ToolCallResult_Result = 2
 const Request_Input_ToolCallResult_ReadFiles_case case_Request_Input_ToolCallResult_Result = 3
@@ -4377,6 +4408,7 @@ const Request_Input_ToolCallResult_StartRecording_case case_Request_Input_ToolCa
 const Request_Input_ToolCallResult_StopRecording_case case_Request_Input_ToolCallResult_Result = 37
 const Request_Input_ToolCallResult_DeniedByHook_case case_Request_Input_ToolCallResult_Result = 38
 const Request_Input_ToolCallResult_Narrate_case case_Request_Input_ToolCallResult_Result = 39
+const Request_Input_ToolCallResult_RunCode_case case_Request_Input_ToolCallResult_Result = 40
 
 func (x *Request_Input_ToolCallResult) WhichResult() case_Request_Input_ToolCallResult_Result {
 	if x == nil {
@@ -4453,6 +4485,8 @@ func (x *Request_Input_ToolCallResult) WhichResult() case_Request_Input_ToolCall
 		return Request_Input_ToolCallResult_DeniedByHook_case
 	case *request_Input_ToolCallResult_Narrate:
 		return Request_Input_ToolCallResult_Narrate_case
+	case *request_Input_ToolCallResult_RunCode:
+		return Request_Input_ToolCallResult_RunCode_case
 	default:
 		return Request_Input_ToolCallResult_Result_not_set_case
 	}
@@ -4499,6 +4533,7 @@ type Request_Input_ToolCallResult_builder struct {
 	// An agent hook denied the tool call before it ran. Valid for any tool.
 	DeniedByHook *DeniedByHook
 	Narrate      *NarrateResult
+	RunCode      *RunCodeResult
 	// -- end of xxx_hidden_Result
 }
 
@@ -4614,6 +4649,9 @@ func (b0 Request_Input_ToolCallResult_builder) Build() *Request_Input_ToolCallRe
 	}
 	if b.Narrate != nil {
 		x.xxx_hidden_Result = &request_Input_ToolCallResult_Narrate{b.Narrate}
+	}
+	if b.RunCode != nil {
+		x.xxx_hidden_Result = &request_Input_ToolCallResult_RunCode{b.RunCode}
 	}
 	return m0
 }
@@ -4773,6 +4811,10 @@ type request_Input_ToolCallResult_Narrate struct {
 	Narrate *NarrateResult `protobuf:"bytes,39,opt,name=narrate,oneof"`
 }
 
+type request_Input_ToolCallResult_RunCode struct {
+	RunCode *RunCodeResult `protobuf:"bytes,40,opt,name=run_code,json=runCode,oneof"`
+}
+
 func (*request_Input_ToolCallResult_RunShellCommand) isRequest_Input_ToolCallResult_Result() {}
 
 func (*request_Input_ToolCallResult_ReadFiles) isRequest_Input_ToolCallResult_Result() {}
@@ -4844,6 +4886,8 @@ func (*request_Input_ToolCallResult_StopRecording) isRequest_Input_ToolCallResul
 func (*request_Input_ToolCallResult_DeniedByHook) isRequest_Input_ToolCallResult_Result() {}
 
 func (*request_Input_ToolCallResult_Narrate) isRequest_Input_ToolCallResult_Result() {}
+
+func (*request_Input_ToolCallResult_RunCode) isRequest_Input_ToolCallResult_Result() {}
 
 // Canned responses correspond to hardcoded predefined responses from
 // Agent Mode e.g. the zero-state chip for "Install" has a predefined
@@ -10497,7 +10541,7 @@ var File_request_proto protoreflect.FileDescriptor
 const file_request_proto_rawDesc = "" +
 	"\n" +
 	"\rrequest.proto\x12\x13warp.multi_agent.v1\x1a\x1bgoogle/protobuf/empty.proto\x1a!google/protobuf/go_features.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x13input_context.proto\x1a\x10attachment.proto\x1a\x12file_content.proto\x1a\roptions.proto\x1a\x11suggestions.proto\x1a\n" +
-	"task.proto\x1a\vskill.proto\x1a\x13orchestration.proto\x1a\x11attribution.proto\"̈́\x01\n" +
+	"task.proto\x1a\vskill.proto\x1a\x13orchestration.proto\x1a\x11attribution.proto\"\x8e\x85\x01\n" +
 	"\aRequest\x12K\n" +
 	"\ftask_context\x18\x01 \x01(\v2(.warp.multi_agent.v1.Request.TaskContextR\vtaskContext\x128\n" +
 	"\x05input\x18\x02 \x01(\v2\".warp.multi_agent.v1.Request.InputR\x05input\x12A\n" +
@@ -10507,7 +10551,7 @@ const file_request_proto_rawDesc = "" +
 	"\vmcp_context\x18\x06 \x01(\v2'.warp.multi_agent.v1.Request.MCPContextR\n" +
 	"mcpContext\x1aT\n" +
 	"\vTaskContext\x12/\n" +
-	"\x05tasks\x18\x01 \x03(\v2\x19.warp.multi_agent.v1.TaskR\x05tasksJ\x04\b\x02\x10\x03R\x0eactive_task_id\x1a\xc3O\n" +
+	"\x05tasks\x18\x01 \x03(\v2\x19.warp.multi_agent.v1.TaskR\x05tasksJ\x04\b\x02\x10\x03R\x0eactive_task_id\x1a\x84P\n" +
 	"\x05Input\x12;\n" +
 	"\acontext\x18\x01 \x01(\v2!.warp.multi_agent.v1.InputContextR\acontext\x12P\n" +
 	"\vuser_inputs\x18\x06 \x01(\v2-.warp.multi_agent.v1.Request.Input.UserInputsH\x00R\n" +
@@ -10576,7 +10620,7 @@ const file_request_proto_rawDesc = "" +
 	"\x1cPassiveSuggestionResultInput\x12H\n" +
 	"\x06result\x18\x01 \x01(\v20.warp.multi_agent.v1.PassiveSuggestionResultTypeR\x06result\x1a\x15\n" +
 	"\x13ConversationHandoff\x1a\v\n" +
-	"\tAgentWake\x1a\x8c\x19\n" +
+	"\tAgentWake\x1a\xcd\x19\n" +
 	"\x0eToolCallResult\x12 \n" +
 	"\ftool_call_id\x18\x01 \x01(\tR\n" +
 	"toolCallId\x12X\n" +
@@ -10617,7 +10661,8 @@ const file_request_proto_rawDesc = "" +
 	"\x0fstart_recording\x18$ \x01(\v2).warp.multi_agent.v1.StartRecordingResultH\x00R\x0estartRecording\x12Q\n" +
 	"\x0estop_recording\x18% \x01(\v2(.warp.multi_agent.v1.StopRecordingResultH\x00R\rstopRecording\x12I\n" +
 	"\x0edenied_by_hook\x18& \x01(\v2!.warp.multi_agent.v1.DeniedByHookH\x00R\fdeniedByHook\x12>\n" +
-	"\anarrate\x18' \x01(\v2\".warp.multi_agent.v1.NarrateResultH\x00R\anarrateB\b\n" +
+	"\anarrate\x18' \x01(\v2\".warp.multi_agent.v1.NarrateResultH\x00R\anarrate\x12?\n" +
+	"\brun_code\x18( \x01(\v2\".warp.multi_agent.v1.RunCodeResultH\x00R\arunCodeB\b\n" +
 	"\x06resultJ\x04\b\n" +
 	"\x10\vJ\x04\b\x1c\x10\x1dJ\x04\b \x10!R\x06refineR\vstart_agentR\x0estart_agent_v2\x1a\xcc\x06\n" +
 	"\x17QueryWithCannedResponse\x12\x14\n" +
@@ -10935,19 +10980,20 @@ var file_request_proto_goTypes = []any{
 	(*StopRecordingResult)(nil),                                              // 102: warp.multi_agent.v1.StopRecordingResult
 	(*DeniedByHook)(nil),                                                     // 103: warp.multi_agent.v1.DeniedByHook
 	(*NarrateResult)(nil),                                                    // 104: warp.multi_agent.v1.NarrateResult
-	(*Attachment)(nil),                                                       // 105: warp.multi_agent.v1.Attachment
-	(*emptypb.Empty)(nil),                                                    // 106: google.protobuf.Empty
-	(*Skill)(nil),                                                            // 107: warp.multi_agent.v1.Skill
-	(*OrchestrationConfigUpdate)(nil),                                        // 108: warp.multi_agent.v1.OrchestrationConfigUpdate
-	(*AgentEvent)(nil),                                                       // 109: warp.multi_agent.v1.AgentEvent
-	(*PassiveSuggestionResultType)(nil),                                      // 110: warp.multi_agent.v1.PassiveSuggestionResultType
-	(*ExecutedShellCommand)(nil),                                             // 111: warp.multi_agent.v1.ExecutedShellCommand
-	(*AnyFileContent)(nil),                                                   // 112: warp.multi_agent.v1.AnyFileContent
-	(*ReviewComment)(nil),                                                    // 113: warp.multi_agent.v1.ReviewComment
-	(*DiffSet)(nil),                                                          // 114: warp.multi_agent.v1.DiffSet
-	(*structpb.Value)(nil),                                                   // 115: google.protobuf.Value
-	(*structpb.Struct)(nil),                                                  // 116: google.protobuf.Struct
-	(*MCPServerIdentity)(nil),                                                // 117: warp.multi_agent.v1.MCPServerIdentity
+	(*RunCodeResult)(nil),                                                    // 105: warp.multi_agent.v1.RunCodeResult
+	(*Attachment)(nil),                                                       // 106: warp.multi_agent.v1.Attachment
+	(*emptypb.Empty)(nil),                                                    // 107: google.protobuf.Empty
+	(*Skill)(nil),                                                            // 108: warp.multi_agent.v1.Skill
+	(*OrchestrationConfigUpdate)(nil),                                        // 109: warp.multi_agent.v1.OrchestrationConfigUpdate
+	(*AgentEvent)(nil),                                                       // 110: warp.multi_agent.v1.AgentEvent
+	(*PassiveSuggestionResultType)(nil),                                      // 111: warp.multi_agent.v1.PassiveSuggestionResultType
+	(*ExecutedShellCommand)(nil),                                             // 112: warp.multi_agent.v1.ExecutedShellCommand
+	(*AnyFileContent)(nil),                                                   // 113: warp.multi_agent.v1.AnyFileContent
+	(*ReviewComment)(nil),                                                    // 114: warp.multi_agent.v1.ReviewComment
+	(*DiffSet)(nil),                                                          // 115: warp.multi_agent.v1.DiffSet
+	(*structpb.Value)(nil),                                                   // 116: google.protobuf.Value
+	(*structpb.Struct)(nil),                                                  // 117: google.protobuf.Struct
+	(*MCPServerIdentity)(nil),                                                // 118: warp.multi_agent.v1.MCPServerIdentity
 }
 var file_request_proto_depIdxs = []int32{
 	4,   // 0: warp.multi_agent.v1.Request.task_context:type_name -> warp.multi_agent.v1.Request.TaskContext
@@ -11030,57 +11076,58 @@ var file_request_proto_depIdxs = []int32{
 	102, // 77: warp.multi_agent.v1.Request.Input.ToolCallResult.stop_recording:type_name -> warp.multi_agent.v1.StopRecordingResult
 	103, // 78: warp.multi_agent.v1.Request.Input.ToolCallResult.denied_by_hook:type_name -> warp.multi_agent.v1.DeniedByHook
 	104, // 79: warp.multi_agent.v1.Request.Input.ToolCallResult.narrate:type_name -> warp.multi_agent.v1.NarrateResult
-	35,  // 80: warp.multi_agent.v1.Request.Input.QueryWithCannedResponse.install:type_name -> warp.multi_agent.v1.Request.Input.QueryWithCannedResponse.Install
-	36,  // 81: warp.multi_agent.v1.Request.Input.QueryWithCannedResponse.code:type_name -> warp.multi_agent.v1.Request.Input.QueryWithCannedResponse.Code
-	37,  // 82: warp.multi_agent.v1.Request.Input.QueryWithCannedResponse.deploy:type_name -> warp.multi_agent.v1.Request.Input.QueryWithCannedResponse.Deploy
-	38,  // 83: warp.multi_agent.v1.Request.Input.QueryWithCannedResponse.something_else:type_name -> warp.multi_agent.v1.Request.Input.QueryWithCannedResponse.SomethingElse
-	39,  // 84: warp.multi_agent.v1.Request.Input.QueryWithCannedResponse.custom_onboarding_request:type_name -> warp.multi_agent.v1.Request.Input.QueryWithCannedResponse.CustomOnboardingRequest
-	40,  // 85: warp.multi_agent.v1.Request.Input.QueryWithCannedResponse.agentic_onboarding_kickoff:type_name -> warp.multi_agent.v1.Request.Input.QueryWithCannedResponse.AgenticOnboardingKickoff
-	105, // 86: warp.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.attachments:type_name -> warp.multi_agent.v1.Attachment
-	106, // 87: warp.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.files_changed:type_name -> google.protobuf.Empty
-	106, // 88: warp.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.command_run:type_name -> google.protobuf.Empty
-	41,  // 89: warp.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.shell_command_completed:type_name -> warp.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.ShellCommandCompleted
-	42,  // 90: warp.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.agent_response_completed:type_name -> warp.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.AgentResponseCompleted
-	43,  // 91: warp.multi_agent.v1.Request.Input.CodeReview.initial_review_comments:type_name -> warp.multi_agent.v1.Request.Input.CodeReview.InitialReviewComments
-	107, // 92: warp.multi_agent.v1.Request.Input.StartFromAmbientRunPrompt.runtime_skill:type_name -> warp.multi_agent.v1.Skill
-	107, // 93: warp.multi_agent.v1.Request.Input.InvokeSkill.skill:type_name -> warp.multi_agent.v1.Skill
-	9,   // 94: warp.multi_agent.v1.Request.Input.InvokeSkill.user_query:type_name -> warp.multi_agent.v1.Request.Input.UserQuery
-	105, // 95: warp.multi_agent.v1.Request.Input.UserQuery.ReferencedAttachmentsEntry.value:type_name -> warp.multi_agent.v1.Attachment
-	9,   // 96: warp.multi_agent.v1.Request.Input.UserInputs.UserInput.user_query:type_name -> warp.multi_agent.v1.Request.Input.UserQuery
-	12,  // 97: warp.multi_agent.v1.Request.Input.UserInputs.UserInput.tool_call_result:type_name -> warp.multi_agent.v1.Request.Input.ToolCallResult
-	10,  // 98: warp.multi_agent.v1.Request.Input.UserInputs.UserInput.cli_agent_user_query:type_name -> warp.multi_agent.v1.Request.Input.CLIAgentUserQuery
-	29,  // 99: warp.multi_agent.v1.Request.Input.UserInputs.UserInput.messages_received_from_agents:type_name -> warp.multi_agent.v1.Request.Input.UserInputs.MessagesReceivedFromAgents
-	30,  // 100: warp.multi_agent.v1.Request.Input.UserInputs.UserInput.events_from_agents:type_name -> warp.multi_agent.v1.Request.Input.UserInputs.EventsFromAgents
-	31,  // 101: warp.multi_agent.v1.Request.Input.UserInputs.UserInput.passive_suggestion_result:type_name -> warp.multi_agent.v1.Request.Input.UserInputs.PassiveSuggestionResultInput
-	108, // 102: warp.multi_agent.v1.Request.Input.UserInputs.UserInput.orchestration_config_update:type_name -> warp.multi_agent.v1.OrchestrationConfigUpdate
-	32,  // 103: warp.multi_agent.v1.Request.Input.UserInputs.UserInput.conversation_handoff:type_name -> warp.multi_agent.v1.Request.Input.UserInputs.ConversationHandoff
-	33,  // 104: warp.multi_agent.v1.Request.Input.UserInputs.UserInput.agent_wake:type_name -> warp.multi_agent.v1.Request.Input.UserInputs.AgentWake
-	34,  // 105: warp.multi_agent.v1.Request.Input.UserInputs.MessagesReceivedFromAgents.messages:type_name -> warp.multi_agent.v1.Request.Input.UserInputs.MessagesReceivedFromAgents.ReceivedMessage
-	109, // 106: warp.multi_agent.v1.Request.Input.UserInputs.EventsFromAgents.agent_events:type_name -> warp.multi_agent.v1.AgentEvent
-	110, // 107: warp.multi_agent.v1.Request.Input.UserInputs.PassiveSuggestionResultInput.result:type_name -> warp.multi_agent.v1.PassiveSuggestionResultType
-	111, // 108: warp.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.ShellCommandCompleted.executed_shell_command:type_name -> warp.multi_agent.v1.ExecutedShellCommand
-	112, // 109: warp.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.ShellCommandCompleted.relevant_files:type_name -> warp.multi_agent.v1.AnyFileContent
-	113, // 110: warp.multi_agent.v1.Request.Input.CodeReview.InitialReviewComments.review_comments:type_name -> warp.multi_agent.v1.ReviewComment
-	114, // 111: warp.multi_agent.v1.Request.Input.CodeReview.InitialReviewComments.diff_set:type_name -> warp.multi_agent.v1.DiffSet
-	115, // 112: warp.multi_agent.v1.Request.Metadata.LoggingEntry.value:type_name -> google.protobuf.Value
-	49,  // 113: warp.multi_agent.v1.Request.Settings.ApiKeys.aws_credentials:type_name -> warp.multi_agent.v1.Request.Settings.ApiKeys.AWSCredentials
-	50,  // 114: warp.multi_agent.v1.Request.Settings.ApiKeys.google_cloud_credentials:type_name -> warp.multi_agent.v1.Request.Settings.ApiKeys.GoogleCloudCredentials
-	51,  // 115: warp.multi_agent.v1.Request.Settings.CustomModelProviders.providers:type_name -> warp.multi_agent.v1.Request.Settings.CustomModelProviders.CustomModelProvider
-	53,  // 116: warp.multi_agent.v1.Request.Settings.CustomModelRouters.routers:type_name -> warp.multi_agent.v1.Request.Settings.CustomModelRouters.CustomModelRouter
-	52,  // 117: warp.multi_agent.v1.Request.Settings.CustomModelProviders.CustomModelProvider.models:type_name -> warp.multi_agent.v1.Request.Settings.CustomModelProviders.CustomModel
-	2,   // 118: warp.multi_agent.v1.Request.Settings.CustomModelProviders.CustomModelProvider.schema:type_name -> warp.multi_agent.v1.Request.Settings.CustomModelProviders.CustomEndpointSchema
-	54,  // 119: warp.multi_agent.v1.Request.Settings.CustomModelRouters.CustomModelRouter.complexity:type_name -> warp.multi_agent.v1.Request.Settings.CustomModelRouters.ComplexityBasedRouter
-	55,  // 120: warp.multi_agent.v1.Request.Settings.CustomModelRouters.CustomModelRouter.prompt:type_name -> warp.multi_agent.v1.Request.Settings.CustomModelRouters.PromptBasedRouter
-	56,  // 121: warp.multi_agent.v1.Request.Settings.CustomModelRouters.PromptBasedRouter.rules:type_name -> warp.multi_agent.v1.Request.Settings.CustomModelRouters.PromptBasedRouter.PromptRule
-	116, // 122: warp.multi_agent.v1.Request.MCPContext.MCPTool.input_schema:type_name -> google.protobuf.Struct
-	57,  // 123: warp.multi_agent.v1.Request.MCPContext.MCPServer.resources:type_name -> warp.multi_agent.v1.Request.MCPContext.MCPResource
-	58,  // 124: warp.multi_agent.v1.Request.MCPContext.MCPServer.tools:type_name -> warp.multi_agent.v1.Request.MCPContext.MCPTool
-	117, // 125: warp.multi_agent.v1.Request.MCPContext.MCPServer.identity:type_name -> warp.multi_agent.v1.MCPServerIdentity
-	126, // [126:126] is the sub-list for method output_type
-	126, // [126:126] is the sub-list for method input_type
-	126, // [126:126] is the sub-list for extension type_name
-	126, // [126:126] is the sub-list for extension extendee
-	0,   // [0:126] is the sub-list for field type_name
+	105, // 80: warp.multi_agent.v1.Request.Input.ToolCallResult.run_code:type_name -> warp.multi_agent.v1.RunCodeResult
+	35,  // 81: warp.multi_agent.v1.Request.Input.QueryWithCannedResponse.install:type_name -> warp.multi_agent.v1.Request.Input.QueryWithCannedResponse.Install
+	36,  // 82: warp.multi_agent.v1.Request.Input.QueryWithCannedResponse.code:type_name -> warp.multi_agent.v1.Request.Input.QueryWithCannedResponse.Code
+	37,  // 83: warp.multi_agent.v1.Request.Input.QueryWithCannedResponse.deploy:type_name -> warp.multi_agent.v1.Request.Input.QueryWithCannedResponse.Deploy
+	38,  // 84: warp.multi_agent.v1.Request.Input.QueryWithCannedResponse.something_else:type_name -> warp.multi_agent.v1.Request.Input.QueryWithCannedResponse.SomethingElse
+	39,  // 85: warp.multi_agent.v1.Request.Input.QueryWithCannedResponse.custom_onboarding_request:type_name -> warp.multi_agent.v1.Request.Input.QueryWithCannedResponse.CustomOnboardingRequest
+	40,  // 86: warp.multi_agent.v1.Request.Input.QueryWithCannedResponse.agentic_onboarding_kickoff:type_name -> warp.multi_agent.v1.Request.Input.QueryWithCannedResponse.AgenticOnboardingKickoff
+	106, // 87: warp.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.attachments:type_name -> warp.multi_agent.v1.Attachment
+	107, // 88: warp.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.files_changed:type_name -> google.protobuf.Empty
+	107, // 89: warp.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.command_run:type_name -> google.protobuf.Empty
+	41,  // 90: warp.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.shell_command_completed:type_name -> warp.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.ShellCommandCompleted
+	42,  // 91: warp.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.agent_response_completed:type_name -> warp.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.AgentResponseCompleted
+	43,  // 92: warp.multi_agent.v1.Request.Input.CodeReview.initial_review_comments:type_name -> warp.multi_agent.v1.Request.Input.CodeReview.InitialReviewComments
+	108, // 93: warp.multi_agent.v1.Request.Input.StartFromAmbientRunPrompt.runtime_skill:type_name -> warp.multi_agent.v1.Skill
+	108, // 94: warp.multi_agent.v1.Request.Input.InvokeSkill.skill:type_name -> warp.multi_agent.v1.Skill
+	9,   // 95: warp.multi_agent.v1.Request.Input.InvokeSkill.user_query:type_name -> warp.multi_agent.v1.Request.Input.UserQuery
+	106, // 96: warp.multi_agent.v1.Request.Input.UserQuery.ReferencedAttachmentsEntry.value:type_name -> warp.multi_agent.v1.Attachment
+	9,   // 97: warp.multi_agent.v1.Request.Input.UserInputs.UserInput.user_query:type_name -> warp.multi_agent.v1.Request.Input.UserQuery
+	12,  // 98: warp.multi_agent.v1.Request.Input.UserInputs.UserInput.tool_call_result:type_name -> warp.multi_agent.v1.Request.Input.ToolCallResult
+	10,  // 99: warp.multi_agent.v1.Request.Input.UserInputs.UserInput.cli_agent_user_query:type_name -> warp.multi_agent.v1.Request.Input.CLIAgentUserQuery
+	29,  // 100: warp.multi_agent.v1.Request.Input.UserInputs.UserInput.messages_received_from_agents:type_name -> warp.multi_agent.v1.Request.Input.UserInputs.MessagesReceivedFromAgents
+	30,  // 101: warp.multi_agent.v1.Request.Input.UserInputs.UserInput.events_from_agents:type_name -> warp.multi_agent.v1.Request.Input.UserInputs.EventsFromAgents
+	31,  // 102: warp.multi_agent.v1.Request.Input.UserInputs.UserInput.passive_suggestion_result:type_name -> warp.multi_agent.v1.Request.Input.UserInputs.PassiveSuggestionResultInput
+	109, // 103: warp.multi_agent.v1.Request.Input.UserInputs.UserInput.orchestration_config_update:type_name -> warp.multi_agent.v1.OrchestrationConfigUpdate
+	32,  // 104: warp.multi_agent.v1.Request.Input.UserInputs.UserInput.conversation_handoff:type_name -> warp.multi_agent.v1.Request.Input.UserInputs.ConversationHandoff
+	33,  // 105: warp.multi_agent.v1.Request.Input.UserInputs.UserInput.agent_wake:type_name -> warp.multi_agent.v1.Request.Input.UserInputs.AgentWake
+	34,  // 106: warp.multi_agent.v1.Request.Input.UserInputs.MessagesReceivedFromAgents.messages:type_name -> warp.multi_agent.v1.Request.Input.UserInputs.MessagesReceivedFromAgents.ReceivedMessage
+	110, // 107: warp.multi_agent.v1.Request.Input.UserInputs.EventsFromAgents.agent_events:type_name -> warp.multi_agent.v1.AgentEvent
+	111, // 108: warp.multi_agent.v1.Request.Input.UserInputs.PassiveSuggestionResultInput.result:type_name -> warp.multi_agent.v1.PassiveSuggestionResultType
+	112, // 109: warp.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.ShellCommandCompleted.executed_shell_command:type_name -> warp.multi_agent.v1.ExecutedShellCommand
+	113, // 110: warp.multi_agent.v1.Request.Input.GeneratePassiveSuggestions.ShellCommandCompleted.relevant_files:type_name -> warp.multi_agent.v1.AnyFileContent
+	114, // 111: warp.multi_agent.v1.Request.Input.CodeReview.InitialReviewComments.review_comments:type_name -> warp.multi_agent.v1.ReviewComment
+	115, // 112: warp.multi_agent.v1.Request.Input.CodeReview.InitialReviewComments.diff_set:type_name -> warp.multi_agent.v1.DiffSet
+	116, // 113: warp.multi_agent.v1.Request.Metadata.LoggingEntry.value:type_name -> google.protobuf.Value
+	49,  // 114: warp.multi_agent.v1.Request.Settings.ApiKeys.aws_credentials:type_name -> warp.multi_agent.v1.Request.Settings.ApiKeys.AWSCredentials
+	50,  // 115: warp.multi_agent.v1.Request.Settings.ApiKeys.google_cloud_credentials:type_name -> warp.multi_agent.v1.Request.Settings.ApiKeys.GoogleCloudCredentials
+	51,  // 116: warp.multi_agent.v1.Request.Settings.CustomModelProviders.providers:type_name -> warp.multi_agent.v1.Request.Settings.CustomModelProviders.CustomModelProvider
+	53,  // 117: warp.multi_agent.v1.Request.Settings.CustomModelRouters.routers:type_name -> warp.multi_agent.v1.Request.Settings.CustomModelRouters.CustomModelRouter
+	52,  // 118: warp.multi_agent.v1.Request.Settings.CustomModelProviders.CustomModelProvider.models:type_name -> warp.multi_agent.v1.Request.Settings.CustomModelProviders.CustomModel
+	2,   // 119: warp.multi_agent.v1.Request.Settings.CustomModelProviders.CustomModelProvider.schema:type_name -> warp.multi_agent.v1.Request.Settings.CustomModelProviders.CustomEndpointSchema
+	54,  // 120: warp.multi_agent.v1.Request.Settings.CustomModelRouters.CustomModelRouter.complexity:type_name -> warp.multi_agent.v1.Request.Settings.CustomModelRouters.ComplexityBasedRouter
+	55,  // 121: warp.multi_agent.v1.Request.Settings.CustomModelRouters.CustomModelRouter.prompt:type_name -> warp.multi_agent.v1.Request.Settings.CustomModelRouters.PromptBasedRouter
+	56,  // 122: warp.multi_agent.v1.Request.Settings.CustomModelRouters.PromptBasedRouter.rules:type_name -> warp.multi_agent.v1.Request.Settings.CustomModelRouters.PromptBasedRouter.PromptRule
+	117, // 123: warp.multi_agent.v1.Request.MCPContext.MCPTool.input_schema:type_name -> google.protobuf.Struct
+	57,  // 124: warp.multi_agent.v1.Request.MCPContext.MCPServer.resources:type_name -> warp.multi_agent.v1.Request.MCPContext.MCPResource
+	58,  // 125: warp.multi_agent.v1.Request.MCPContext.MCPServer.tools:type_name -> warp.multi_agent.v1.Request.MCPContext.MCPTool
+	118, // 126: warp.multi_agent.v1.Request.MCPContext.MCPServer.identity:type_name -> warp.multi_agent.v1.MCPServerIdentity
+	127, // [127:127] is the sub-list for method output_type
+	127, // [127:127] is the sub-list for method input_type
+	127, // [127:127] is the sub-list for extension type_name
+	127, // [127:127] is the sub-list for extension extendee
+	0,   // [0:127] is the sub-list for field type_name
 }
 
 func init() { file_request_proto_init() }
@@ -11151,6 +11198,7 @@ func file_request_proto_init() {
 		(*request_Input_ToolCallResult_StopRecording)(nil),
 		(*request_Input_ToolCallResult_DeniedByHook)(nil),
 		(*request_Input_ToolCallResult_Narrate)(nil),
+		(*request_Input_ToolCallResult_RunCode)(nil),
 	}
 	file_request_proto_msgTypes[10].OneofWrappers = []any{
 		(*request_Input_QueryWithCannedResponse_Install_)(nil),
