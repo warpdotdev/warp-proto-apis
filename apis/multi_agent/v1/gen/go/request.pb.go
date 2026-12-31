@@ -2754,6 +2754,7 @@ type Request_Input_UserQuery struct {
 	xxx_hidden_Origin                *UserQueryOrigin       `protobuf:"bytes,5,opt,name=origin"`
 	xxx_hidden_Author                *QueryAuthor           `protobuf:"bytes,6,opt,name=author"`
 	xxx_hidden_SourceMessage         *ExternalMessage       `protobuf:"bytes,7,opt,name=source_message,json=sourceMessage"`
+	xxx_hidden_FollowupIds           []string               `protobuf:"bytes,8,rep,name=followup_ids,json=followupIds"`
 	XXX_raceDetectHookData           protoimpl.RaceDetectHookData
 	XXX_presence                     [1]uint32
 	unknownFields                    protoimpl.UnknownFields
@@ -2839,9 +2840,16 @@ func (x *Request_Input_UserQuery) GetSourceMessage() *ExternalMessage {
 	return nil
 }
 
+func (x *Request_Input_UserQuery) GetFollowupIds() []string {
+	if x != nil {
+		return x.xxx_hidden_FollowupIds
+	}
+	return nil
+}
+
 func (x *Request_Input_UserQuery) SetQuery(v string) {
 	x.xxx_hidden_Query = &v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 7)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 0, 8)
 }
 
 func (x *Request_Input_UserQuery) SetReferencedAttachments(v map[string]*Attachment) {
@@ -2854,7 +2862,7 @@ func (x *Request_Input_UserQuery) SetMode(v *UserQueryMode) {
 
 func (x *Request_Input_UserQuery) SetIntendedAgent(v AgentType) {
 	x.xxx_hidden_IntendedAgent = v
-	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 7)
+	protoimpl.X.SetPresent(&(x.XXX_presence[0]), 3, 8)
 }
 
 func (x *Request_Input_UserQuery) SetOrigin(v *UserQueryOrigin) {
@@ -2867,6 +2875,10 @@ func (x *Request_Input_UserQuery) SetAuthor(v *QueryAuthor) {
 
 func (x *Request_Input_UserQuery) SetSourceMessage(v *ExternalMessage) {
 	x.xxx_hidden_SourceMessage = v
+}
+
+func (x *Request_Input_UserQuery) SetFollowupIds(v []string) {
+	x.xxx_hidden_FollowupIds = v
 }
 
 func (x *Request_Input_UserQuery) HasQuery() bool {
@@ -2955,6 +2967,11 @@ type Request_Input_UserQuery_builder struct {
 	Origin        *UserQueryOrigin
 	Author        *QueryAuthor
 	SourceMessage *ExternalMessage
+	// Opaque IDs of the queued follow-ups this query carries. Set by the
+	// server and echoed back by the client, so the recipient can confirm
+	// delivery. Empty for queries that did not come from the follow-up queue.
+	// Not verified: they identify follow-ups but do not authorize access.
+	FollowupIds []string
 }
 
 func (b0 Request_Input_UserQuery_builder) Build() *Request_Input_UserQuery {
@@ -2962,18 +2979,19 @@ func (b0 Request_Input_UserQuery_builder) Build() *Request_Input_UserQuery {
 	b, x := &b0, m0
 	_, _ = b, x
 	if b.Query != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 7)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 0, 8)
 		x.xxx_hidden_Query = b.Query
 	}
 	x.xxx_hidden_ReferencedAttachments = b.ReferencedAttachments
 	x.xxx_hidden_Mode = b.Mode
 	if b.IntendedAgent != nil {
-		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 7)
+		protoimpl.X.SetPresentNonAtomic(&(x.XXX_presence[0]), 3, 8)
 		x.xxx_hidden_IntendedAgent = *b.IntendedAgent
 	}
 	x.xxx_hidden_Origin = b.Origin
 	x.xxx_hidden_Author = b.Author
 	x.xxx_hidden_SourceMessage = b.SourceMessage
+	x.xxx_hidden_FollowupIds = b.FollowupIds
 	return m0
 }
 
@@ -10497,7 +10515,7 @@ var File_request_proto protoreflect.FileDescriptor
 const file_request_proto_rawDesc = "" +
 	"\n" +
 	"\rrequest.proto\x12\x13warp.multi_agent.v1\x1a\x1bgoogle/protobuf/empty.proto\x1a!google/protobuf/go_features.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x13input_context.proto\x1a\x10attachment.proto\x1a\x12file_content.proto\x1a\roptions.proto\x1a\x11suggestions.proto\x1a\n" +
-	"task.proto\x1a\vskill.proto\x1a\x13orchestration.proto\x1a\x11attribution.proto\"̈́\x01\n" +
+	"task.proto\x1a\vskill.proto\x1a\x13orchestration.proto\x1a\x11attribution.proto\"\xf0\x84\x01\n" +
 	"\aRequest\x12K\n" +
 	"\ftask_context\x18\x01 \x01(\v2(.warp.multi_agent.v1.Request.TaskContextR\vtaskContext\x128\n" +
 	"\x05input\x18\x02 \x01(\v2\".warp.multi_agent.v1.Request.InputR\x05input\x12A\n" +
@@ -10507,7 +10525,7 @@ const file_request_proto_rawDesc = "" +
 	"\vmcp_context\x18\x06 \x01(\v2'.warp.multi_agent.v1.Request.MCPContextR\n" +
 	"mcpContext\x1aT\n" +
 	"\vTaskContext\x12/\n" +
-	"\x05tasks\x18\x01 \x03(\v2\x19.warp.multi_agent.v1.TaskR\x05tasksJ\x04\b\x02\x10\x03R\x0eactive_task_id\x1a\xc3O\n" +
+	"\x05tasks\x18\x01 \x03(\v2\x19.warp.multi_agent.v1.TaskR\x05tasksJ\x04\b\x02\x10\x03R\x0eactive_task_id\x1a\xe6O\n" +
 	"\x05Input\x12;\n" +
 	"\acontext\x18\x01 \x01(\v2!.warp.multi_agent.v1.InputContextR\acontext\x12P\n" +
 	"\vuser_inputs\x18\x06 \x01(\v2-.warp.multi_agent.v1.Request.Input.UserInputsH\x00R\n" +
@@ -10529,7 +10547,7 @@ const file_request_proto_rawDesc = "" +
 	"\finvoke_skill\x18\x11 \x01(\v2..warp.multi_agent.v1.Request.Input.InvokeSkillH\x00R\vinvokeSkill\x12Q\n" +
 	"\n" +
 	"user_query\x18\x02 \x01(\v2,.warp.multi_agent.v1.Request.Input.UserQueryB\x02\x18\x01H\x00R\tuserQuery\x12a\n" +
-	"\x10tool_call_result\x18\x03 \x01(\v21.warp.multi_agent.v1.Request.Input.ToolCallResultB\x02\x18\x01H\x00R\x0etoolCallResult\x1a\xd6\x04\n" +
+	"\x10tool_call_result\x18\x03 \x01(\v21.warp.multi_agent.v1.Request.Input.ToolCallResultB\x02\x18\x01H\x00R\x0etoolCallResult\x1a\xf9\x04\n" +
 	"\tUserQuery\x12\x1a\n" +
 	"\x05query\x18\x01 \x01(\tB\x04\x80\xb5\x18\x01R\x05query\x12~\n" +
 	"\x16referenced_attachments\x18\x02 \x03(\v2G.warp.multi_agent.v1.Request.Input.UserQuery.ReferencedAttachmentsEntryR\x15referencedAttachments\x126\n" +
@@ -10537,7 +10555,8 @@ const file_request_proto_rawDesc = "" +
 	"\x0eintended_agent\x18\x04 \x01(\x0e2\x1e.warp.multi_agent.v1.AgentTypeR\rintendedAgent\x12<\n" +
 	"\x06origin\x18\x05 \x01(\v2$.warp.multi_agent.v1.UserQueryOriginR\x06origin\x128\n" +
 	"\x06author\x18\x06 \x01(\v2 .warp.multi_agent.v1.QueryAuthorR\x06author\x12K\n" +
-	"\x0esource_message\x18\a \x01(\v2$.warp.multi_agent.v1.ExternalMessageR\rsourceMessage\x1ai\n" +
+	"\x0esource_message\x18\a \x01(\v2$.warp.multi_agent.v1.ExternalMessageR\rsourceMessage\x12!\n" +
+	"\ffollowup_ids\x18\b \x03(\tR\vfollowupIds\x1ai\n" +
 	"\x1aReferencedAttachmentsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x125\n" +
 	"\x05value\x18\x02 \x01(\v2\x1f.warp.multi_agent.v1.AttachmentR\x05value:\x028\x01\x1a\xf6\x01\n" +

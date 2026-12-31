@@ -484,6 +484,12 @@ message Message {
     // Unset for queries typed directly in a Warp client. `query` remains the
     // assembled prompt the agent sees; this holds the raw source.
     ExternalMessage source_message = 8;
+
+    // Opaque IDs of the queued follow-ups this query carries. Copied from
+    // Request.Input.UserQuery.followup_ids, or server-stamped on a run's
+    // startup prompt, where one message can carry several follow-ups. The
+    // recipient uses them to confirm delivery.
+    repeated string followup_ids = 9;
   }
 
   // System queries represent prompts from the Warp client that were
