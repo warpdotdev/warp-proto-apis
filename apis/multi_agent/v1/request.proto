@@ -89,6 +89,12 @@ message Request {
       UserQueryOrigin origin = 5;
       QueryAuthor author = 6;
       ExternalMessage source_message = 7;
+
+      // Opaque IDs of the queued follow-ups this query carries. Set by the
+      // server and echoed back by the client, so the recipient can confirm
+      // delivery. Empty for queries that did not come from the follow-up queue.
+      // Not verified: they identify follow-ups but do not authorize access.
+      repeated string followup_ids = 8;
     }
 
     // Initial query to spawn the CLI (long-running command) subagent on a
